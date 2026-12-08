@@ -1,6 +1,8 @@
 # 🧠 `kc-self-vault` — Google Knowledge Compiler (v1.3.2) × OKF v0.3 Self-Hosting Wiki
 
-> **用 Google Knowledge Compiler 自举编译 Google Knowledge Compiler 本身**（Clean-Room Open-Source · `Apache-2.0` · `OKF v0.3`）。
+> 🌐 **[在线体验 60 FPS 3D WebGL 知识图谱 → hitxinyu-web.github.io/kc-self-vault](https://hitxinyu-web.github.io/kc-self-vault/)** · `OKF v0.3` · `Apache-2.0` · Clean-Room Open-Source
+>
+> **用 Google Knowledge Compiler 自举编译 Google Knowledge Compiler 本身**。
 >
 > 本仓库采用 **「单一权威图谱 + 人机双消费面」** 设计：底层 `wiki/` 15 篇原子笔记同时服务于 **AI Agent（经 `index.md` + `purpose.md` + BM25 `vault-query`）** 与 **人类学习者（经本页 L1 → L2 → L3 路线图与 3D WebGL 图谱）**，零重复正文、零私有信息、通过 `vault-lint --strict` + 上游 OKF `validate.py --strict` + DLP 三重门禁。
 
