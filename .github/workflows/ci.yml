@@ -38,10 +38,15 @@ jobs:
       - name: 3. Clean-Room DLP & Path Sanitization Gate
         run: python3 /tmp/kc/scripts/sanitize_check.py . --strict
 
-      - name: 4. Export 60 FPS 3D WebGL Graph for GitHub Pages (outside vault tree)
+      - name: 4. Build Dual-View GitHub Pages (Full-Screen Markdown Portal + 3D WebGL Graph)
         run: |
           mkdir -p /tmp/pages
-          python3 /tmp/kc/scripts/vault_graph.py . --export /tmp/pages/index.html
+          cp .github/pages/index.html /tmp/pages/index.html
+          touch /tmp/pages/.nojekyll
+          cp README.md index.md purpose.md GEMINI.md log.md /tmp/pages/
+          cp -r wiki raw /tmp/pages/
+          python3 .github/scripts/build_pages_manifest.py --vault . --out /tmp/pages/manifest.json
+          python3 /tmp/kc/scripts/vault_graph.py . --export /tmp/pages/graph.html
 
       - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'

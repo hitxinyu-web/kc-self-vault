@@ -1,6 +1,6 @@
 # 🧠 `kc-self-vault` — Google Knowledge Compiler (v1.3.2) × OKF v0.3 Self-Hosting Wiki
 
-> 🌐 **[在线体验 60 FPS 3D WebGL 知识图谱 → hitxinyu-web.github.io/kc-self-vault](https://hitxinyu-web.github.io/kc-self-vault/)** · `OKF v0.3` · `Apache-2.0` · Clean-Room Open-Source
+> 📖 **[全屏 Markdown 知识门户 → hitxinyu-web.github.io/kc-self-vault](https://hitxinyu-web.github.io/kc-self-vault/)** · 🌐 **[60 FPS 3D WebGL 知识图谱 → /graph.html](https://hitxinyu-web.github.io/kc-self-vault/graph.html)** · `OKF v0.3` · `Apache-2.0`
 >
 > **用 [GoogleCloudPlatform/knowledge-compiler](https://github.com/GoogleCloudPlatform/knowledge-compiler) (`v1.3.2`) 自举编译它自身与上游协议 [open-knowledge-format/open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) (`OKF v0.3`)**。
 >
