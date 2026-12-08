@@ -1,0 +1,62 @@
+name: OKF v0.3 Dual-Validation & 3D Graph Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate-and-export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kc-self-vault
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clone upstream KC & OKF validators
+        run: |
+          git clone --depth 1 https://github.com/GoogleCloudPlatform/knowledge-compiler.git /tmp/kc
+          git clone --depth 1 https://github.com/open-knowledge-format/open-knowledge-format.git /tmp/okf
+          python3 -m pip install pyyaml
+
+      - name: 1. Knowledge Compiler Strict Lint
+        run: python3 /tmp/kc/scripts/vault_lint.py . --strict
+
+      - name: 2. Upstream OKF v0.3 Independent Validation
+        run: python3 /tmp/okf/skills/okf-generate/scripts/validate.py .
+
+      - name: 3. Clean-Room DLP & Path Sanitization Gate
+        run: python3 /tmp/kc/scripts/sanitize_check.py . --strict
+
+      - name: 4. Export 60 FPS 3D WebGL Graph for GitHub Pages (outside vault tree)
+        run: |
+          mkdir -p /tmp/pages
+          python3 /tmp/kc/scripts/vault_graph.py . --export /tmp/pages/index.html
+
+      - name: Upload GitHub Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/pages
+
+  deploy-pages:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: validate-and-export
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy 3D WebGL Graph to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

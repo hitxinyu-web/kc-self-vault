@@ -1,0 +1,57 @@
+---
+title: "Stateless Okapi BM25, Retrieval Funnel & Federated DLP Sharing"
+type: concept
+description: "纯 Python 标准库 Okapi BM25 评分加权与 <untrusted-snippet> 防注入围栏、两档渐进检索漏斗，以及多卷联邦 (--federated) 与 Fail-Closed DLP 脱敏共享机制。"
+created: "2026-12-08"
+updated: "2026-12-08"
+tags:
+  - tool/knowledge-compiler
+  - depth/l2-operations
+  - diataxis/explanation
+status: stable
+sources:
+  - id: skill-query
+    resource: "/raw/kc-skill-vault-query.md"
+  - id: skill-share
+    resource: "/raw/kc-skill-vault-share.md"
+  - id: kc-stability
+    resource: "/raw/kc-STABILITY.md"
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-08T12:53:00Z" }
+x-kc-complements:
+  - "/wiki/concepts/four-layer-okf-vault-architecture.md"
+  - "/wiki/patterns/cli-permission-boundaries-and-params.md"
+---
+
+# 💡 Stateless Okapi BM25, Retrieval Funnel & Federated DLP Sharing
+
+## TL;DR
+- **Okapi BM25 不是开源组件依赖**：`vault_query.py` 用纯 Python 标准库手写（`k1=1.5, b=0.75`，支持 `CamelCase` 拆分与 CJK 二元组），在 `$VAULT/` 内写 **0 个 `.sqlite` 文件**。[^kc-stability]
+- **多字段与类型加权**：字段权重 `title 3.0x > aliases 2.5x > tags 2.0x > headings 1.5x > body 1.0x`；类型系数 `concepts/patterns 1.2x`、普通 `wiki/ 1.0x`、`raw/ 0.7x`（`--include-raw`）、`deprecated/archived/superseded 0.4x`。[^skill-query]
+- **`<untrusted-snippet>` 防注入围栏**：传 `--include-raw` 时，所有 `raw/` 摘录强制包入 `<untrusted-snippet source="raw/...">`，声明为不可信数据以阻断间接 Prompt 注入。[^skill-query]
+- **两档渐进检索漏斗**：轻量日常查小库先读 `index.md` 一眼定位；进入 `/vault-query` 后串行执行 `purpose.md → index.md → vault_query.py --json → 1/2-hop 顺链读全文`。[^skill-query]
+- **Fail-Closed 联邦共享（`/vault-share`）**：仅外发 `wiki/concepts/` 与 `wiki/patterns/`；`raw/`、`wiki/entities/` 与 HR 敏感词硬阻断，私有实体链接自动改写为行业原型词，本地路径擦除为 `/workspace/...`。[^skill-share]
+
+## 第一性原理与定义
+放弃持久化库内数据库，换取知识库作为“纯文本 Git 仓库”的 100% 便携性；通过本地 `--federated` 内存合并 BM25 与 Fail-Closed DLP 门禁，实现多团队“私有业务卷 ↔ 公共模式仓（`$OKF_PATTERNS_PATH`）”零基础设施联邦协作。
+
+## 核心机制
+
+| 资产类别 | 目录 | 跨卷共享边界（Air-Gap） |
+| :--- | :--- | :--- |
+| `raw` / `entity` | `raw/`、`wiki/entities/` | **硬黑名单，永不外发**（正文引用自动脱敏为行业原型词，未映射 Fail-Closed 为 `'Enterprise Commercial Account'`） |
+| `source` | `wiki/sources/` | 私有历史快照，不外发 |
+| `concept` | `wiki/concepts/` | 自动脱敏 + 本地路径擦除后可 `/vault-share --open-pr` |
+| `pattern` | `wiki/patterns/` | **共享模式库一等公民**，优先反哺跨团队 |
+
+## 实操约束与反例
+- **联邦命令**：`vault-query "<query>" --vault ./biz-vault --federated --patterns-path ./kc-self-vault --json`（本 `kc-self-vault` 即可直接作为零泄露的公共 `--patterns-path`）。
+- **离线证明**：内置 `test_gate1_offline_plane1_socket_blocked` 通过 monkeypatch `socket.socket` 强抛异常，独立证明本地检索与编译 100% 离线。
+
+[^skill-query]: `raw/kc-skill-vault-query.md`.
+[^skill-share]: `raw/kc-skill-vault-share.md`.
+[^kc-stability]: `raw/kc-STABILITY.md` §1, §4.
+
+## 关联知识节点
+- 源摘要：[KC Core Skills & Workspace Rules Digest](../sources/kc-core-skills-and-rules.md)
+- 概念：[4-Layer OKF v0.3 Vault Architecture](four-layer-okf-vault-architecture.md)
+- 模式：[CLI Permission Boundaries & Parameters](../patterns/cli-permission-boundaries-and-params.md)
