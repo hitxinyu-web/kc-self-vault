@@ -1,0 +1,86 @@
+{
+  "manifest_version": "1.0",
+  "synced_at": "2026-12-08T13:20:00Z",
+  "upstreams": {
+    "kc": {
+      "repo": "https://github.com/GoogleCloudPlatform/knowledge-compiler.git",
+      "track_mode": "tag_and_whitelist_sha256",
+      "release_tag": "v1.3.2",
+      "commit_sha": "8d6e9e017b32199af958a52e3604a53d220b49c2"
+    },
+    "okf": {
+      "repo": "https://github.com/open-knowledge-format/open-knowledge-format.git",
+      "track_mode": "main_sha256_and_spec_version",
+      "spec_version": "0.3",
+      "commit_sha": "527e81aff55992be21507e97004286789126f88c"
+    }
+  },
+  "files": [
+    {
+      "upstream": "kc",
+      "upstream_path": "README.md",
+      "local_path": "raw/kc-README.md",
+      "sha256": "594120a616a1c2cda2c78079b520561aec355cdc63533fa5c2cf32fb4982617c"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "STABILITY.md",
+      "local_path": "raw/kc-STABILITY.md",
+      "sha256": "e2224998fe842d1693703ba0aaf023998fae42ed23ffe70c0098984104e7132c"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "pyproject.toml",
+      "local_path": "raw/kc-pyproject.toml",
+      "sha256": "01f803764ea7c9b996f6240246cd1612bed92a29f442ff58ed97de96e3eae3c4"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "rules/AGENTS.md",
+      "local_path": "raw/kc-rules-AGENTS.md",
+      "sha256": "41d591072a7f1b87465571f99e472ccb8c9f450994c3832d7c4d024aef2364fc"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "docs/wikiskill_framework.md",
+      "local_path": "raw/kc-wikiskill-framework.md",
+      "sha256": "653de10d08c7b636941742bd37a07cd0fdcbd77bd19c8cb9a169166b02197b80"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "skills/ingest/SKILL.md",
+      "local_path": "raw/kc-skill-ingest.md",
+      "sha256": "38d205153a3e16faca1edc615ebe013bcaa3aa4171489bc499b179736fe8b36f"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "skills/vault-correct/SKILL.md",
+      "local_path": "raw/kc-skill-vault-correct.md",
+      "sha256": "860ef430761bb91531186e739f4d0faedd2848bfbedfbf701a545374a63389f0"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "skills/vault-query/SKILL.md",
+      "local_path": "raw/kc-skill-vault-query.md",
+      "sha256": "cd4b89fb8eab3767eded76c647811ee290b299793215432c4c9dc389ed76127c"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "skills/distill-session/SKILL.md",
+      "local_path": "raw/kc-skill-distill-session.md",
+      "sha256": "0322c5a024b726e8e57f8c1a590a4ff7a11d6a372ebb85a9de766f8c0f42418e"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "skills/vault-share/SKILL.md",
+      "local_path": "raw/kc-skill-vault-share.md",
+      "sha256": "0daa47f0f3197c6401ef728e13d6b8dcc1b3547f730717c8a01cba59490725f6"
+    },
+    {
+      "upstream": "okf",
+      "upstream_path": "SPEC.md",
+      "local_path": "raw/okf-v0.3-SPEC.md",
+      "sha256": "a1fcc51be23fce5c1e4e198f0a71af6046a5286503959caa4009311f74fac3f1"
+    }
+  ]
+}
