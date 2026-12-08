@@ -48,6 +48,19 @@
 
 ---
 
+## 🔄 自动化上游巡检与增量编译闭环
+
+本仓库内置了无人值守的上游变更侦察流水线，解决“上游发版后人工肉眼比对 170 KB 原文”的痛点：
+
+- **输入锁文件**：[`upstream-manifest.json`](upstream-manifest.json) 精确锁定上游 `knowledge-compiler` 与 `open-knowledge-format` 的 Commit SHA、版本号及 11 份 `raw/` 原件的 SHA-256。
+- **每周自动巡检**：[`.github/workflows/upstream-watch.yml`](.github/workflows/upstream-watch.yml) 每周一 `10:00 (UTC+8)` 自动运行（也支持在 Actions 页面手动 **Run workflow** 触发）：
+  1. 拉取两个上游仓，通过 [`.github/scripts/check_upstream.py`](.github/scripts/check_upstream.py) 逐一比对 11 个白名单文件的 SHA-256（无变化则静默退出，过滤 SEO/杂项噪声）；
+  2. 一旦检测到脏文件，自动切新分支同步 `raw/` 与 `upstream-manifest.json`，并确定性反查 `wiki/` 中所有受影响的笔记清单（Blast Radius）；
+  3. 自动开启 **Draft PR**，附带变更文件列表与受影响 `wiki/` 勾选清单；
+  4. 维护者切到该分支让 Agent 仅按 `git diff -- raw/` 做外科手术式增量更新 → 通过三重 CI 门禁合入 `main` → 对变更笔记执行 `--approve-human` 重新盖章（将人工监督成本压至 $O(\Delta N)$）。
+
+---
+
 ## 🛡️ 贡献与信任分层（OKF v0.3 §5.3）
 - 所有 AI 或社区 PR 提交的新笔记默认省略 `verified:`（以 `unverified` 起步）；
 - Maintainer 审阅后执行 `vault-lint . --approve-human <note> --actor human:<github-handle>` 盖章升层为 `human-reviewed`；
