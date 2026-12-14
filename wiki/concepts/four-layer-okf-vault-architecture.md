@@ -3,7 +3,7 @@ title: "4-Layer OKF v0.3 Vault Architecture"
 type: concept
 description: "Knowledge Compiler 官方 Layer 0→Layer 3 四层编译栈：战略锚点、不可变原始证据（含提取伴生稿分层）、编译语义图谱与渐进披露根锚点。"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-14"
 tags:
   - tool/knowledge-compiler
   - standard/okf
@@ -17,7 +17,7 @@ sources:
     resource: "/raw/kc-STABILITY.md"
   - id: okf-spec
     resource: "/raw/okf-v0.3-SPEC.md"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-08T12:53:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T02:00:00Z" }
 x-kc-extends:
   - "/wiki/entities/open-knowledge-format.md"
 x-kc-complements:
@@ -51,9 +51,9 @@ flowchart TD
 
 | 层级 | 目录/文件 | 变更规则 | 检索默认可见性 |
 | :--- | :--- | :--- | :--- |
-| **Layer 0** | `purpose.md` | 仅人类/审批修订（禁改保护） | `/ingest`、`/vault-query` 首步读取 |
+| **Layer 0** | `purpose.md` | 仅人类/审批修订（禁改保护） | `/ingest`、`/vault-query` 与可选 Cloud Run `compiler_worker.py` 首步读取 |
 | **Layer 1** | `raw/`、`.ingest_cache.json` | 只增不改（`HISTORICAL`） | 默认排除（`--include-raw` 时 `0.7x` + 围栏） |
-| **Layer 2** | `wiki/**` | Agent 编译，人类 `--approve-human` 升层 | BM25 默认全覆盖 |
+| **Layer 2** | `wiki/**` | Agent 编译，人类 `--approve-human` 升层 | BM25 默认全覆盖（`--expand-hops 1` 沿 `x-kc-*` 展开 1 跳） |
 | **Layer 3** | `index.md`、`log.md`、`GEMINI.md` | `log.md` 仅顶部追加；`GEMINI.md` 禁改 | `index.md` 为 ~500-token 渐进入口 |
 
 ## 实操约束与反例
