@@ -46,7 +46,7 @@ x-kc-complements:
 | `kc-graph-hybrid` (`hops=1`) | `wiki/` | **96.8%** | **0.984** | **100.0%** | **100.0%** | **100.0%** | **96.8%** | **82.8%** | **100.0%** |
 
 - **三层增益拆解**：编译增益（`raw/` → `wiki/`，Fact Cov@3 `+21.5 pp`）、OKF 元数据与生命周期降权增益（`flat` → `kc-bm25`，Recall@1 `+29.0 pp`、Deprecation Win `+33.3 pp`）、1-hop 认识论图谱扩展增益（`kc-bm25` → `kc-graph-hybrid`，Recall@1 `96.8%`、Deprecation Win `100.0%`、Epistemic Discovery `100.0%`，且 Layer B p95 延迟更低：`9.99s` vs. `12.32s`）。[^kc-benchmarks]
-- **诚实局限**：纯词法 BM25 的域外拒答率仅 **20.0%**（因通用技术词如 `clustering`、`mTLS`、`region` 偶然撞词），需依赖 Layer B 端到端 LLM 结合结构化 OKF 上下文补齐至 **100.0%**。[^kc-benchmarks]
+- **诚实局限与两段式补齐机制**：Layer A 纯词法 BM25 的域外拒答率仅 **20.0%**（5 题中仅 1 题低于阈值 `OOS_SCORE_THRESHOLD = 2.5`，其余 4 题因 `clustering`、`mTLS`、`region` 等通用词撞词产生假阳性召回）。Layer B 并未改动 BM25 算法或引入向量库，而是通过**两段式分工**补齐至 **100.0%**——先由 `vault_query.search_vault(limit=3)` 粗筛召回 Top-3 完整 OKF 笔记（按 `=== FILE: <path> ===` 拼入 frontmatter 与正文，`kc_graph_hybrid` 另附 `=== EPISTEMIC GRAPH ALERTS ===`），再注入严格 Grounding System Prompt（要求仅依据上下文作答、未覆盖则明确拒答不得猜答），由 LLM（`temperature=0`）完成语义判别与拒答，最后用 `_ABSTENTION_MARKERS` 做确定性规则校验（无 LLM 自评）。[^kc-benchmarks]
 
 ## 合成规模压测（`seed=42`，零外部数据库）
 
