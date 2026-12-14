@@ -3,6 +3,7 @@
 Chronological audit log tracking all vault operations (`ingest`, `query`, `lint`, `refactor`).
 
 ## 2026-12-14
+- **ingest** | Session Distillation (`/distill-session`): Distilled the `GEMINI.md` upstream protocol overwrite root-cause postmortem and 4-layer prevention guardrails into [wiki/patterns/gemini-protocol-overwrite-and-guardrails.md](wiki/patterns/gemini-protocol-overwrite-and-guardrails.md), added reciprocal `x-kc-complements` and links in [wiki/concepts/control-plane-agents-gemini-purpose.md](wiki/concepts/control-plane-agents-gemini-purpose.md), and updated `index.md` and `wiki/index.md`.
 - **refactor** | Restore Upstream `DEFAULT_GEMINI_MD` Invariants & CI Guardrail: Restored all 5 dropped upstream OKF v0.3 protocol invariants in `GEMINI.md` (YAML frontmatter template with `aliases`/`superseded_by`, 6 leading-`/` OKF bundle-root path fields, `verified[].at >= generated.at` trust-tier rule, reciprocal links + `[[wikilinks]]` table-pipe invariant, and `log.md` OKF v0.3 §9 newest-first schema), isolated `kc-self-vault` extensions below `<!-- BEGIN: VAULT_EXTENSIONS -->`, and added a `GEMINI.md` invariant gate in `.github/workflows/ci.yml`.
 
 ## 2026-12-08

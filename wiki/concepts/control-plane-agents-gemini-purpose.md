@@ -3,7 +3,7 @@ title: "Control Plane: AGENTS.md vs. GEMINI.md vs. purpose.md"
 type: concept
 description: "Knowledge Compiler 三大控制面 Markdown 文件的正交分工：工作区交通指挥官 (AGENTS.md)、Vault 施工规范 (GEMINI.md) 与业务战略指南针 (purpose.md)。"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-14"
 tags:
   - tool/knowledge-compiler
   - depth/l2-operations
@@ -18,6 +18,7 @@ generated: { by: "knowledge-compiler/antigravity", at: "2026-12-08T12:53:00Z" }
 x-kc-complements:
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
+  - "/wiki/patterns/gemini-protocol-overwrite-and-guardrails.md"
 ---
 
 # 💡 Control Plane: AGENTS.md vs. GEMINI.md vs. purpose.md
@@ -49,4 +50,4 @@ x-kc-complements:
 ## 关联知识节点
 - 源摘要：[KC Core Skills & Workspace Rules Digest](../sources/kc-core-skills-and-rules.md)
 - 概念：[4-Layer OKF v0.3 Vault Architecture](four-layer-okf-vault-architecture.md)
-- 模式：[KC Toolchain Dependencies & Limitations](../patterns/kc-toolchain-dependencies-and-limits.md)
+- 模式：[KC Toolchain Dependencies & Limitations](../patterns/kc-toolchain-dependencies-and-limits.md) · [Preventing GEMINI.md Overwrite & Drift](../patterns/gemini-protocol-overwrite-and-guardrails.md)

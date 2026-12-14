@@ -3,7 +3,7 @@ title: "KC Self-Hosting Architecture Synthesis & Open Theses Audit"
 type: synthesis
 description: "Google Knowledge Compiler (v1.3.2) × OKF v0.3 自举知识卷顶层综合：双消费面架构全景、上游规范漂移审计，以及对 purpose.md 三条 Open Theses 的首轮实证回应。"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-14"
 tags:
   - tool/knowledge-compiler
   - standard/okf
@@ -80,4 +80,4 @@ flowchart TB
 ## 关联知识节点
 - 实体：[Open Knowledge Format](../entities/open-knowledge-format.md) · [Knowledge Compiler](../entities/knowledge-compiler.md)
 - 概念：[4-Layer OKF v0.3 Vault Architecture](../concepts/four-layer-okf-vault-architecture.md) · [Control Plane: AGENTS.md vs. GEMINI.md vs. purpose.md](../concepts/control-plane-agents-gemini-purpose.md) · [Monotonic Trust & Lifecycle](../concepts/monotonic-trust-and-lifecycle.md) · [Tri-State Fact Correction Sweep](../concepts/tri-state-fact-correction-sweep.md) · [WikiSkill Asymmetric Rollback](../concepts/wikiskill-asymmetric-rollback.md) · [Stateless BM25 & Federated Sharing](../concepts/stateless-bm25-and-federated-sharing.md)
-- 模式：[CLI Permission Boundaries & Parameters](../patterns/cli-permission-boundaries-and-params.md) · [KC Toolchain Dependencies & Limitations](../patterns/kc-toolchain-dependencies-and-limits.md)
+- 模式：[CLI Permission Boundaries & Parameters](../patterns/cli-permission-boundaries-and-params.md) · [KC Toolchain Dependencies & Limitations](../patterns/kc-toolchain-dependencies-and-limits.md) · [Preventing GEMINI.md Overwrite & Drift](../patterns/gemini-protocol-overwrite-and-guardrails.md)
