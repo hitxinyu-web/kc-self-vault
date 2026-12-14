@@ -16,7 +16,11 @@ sources:
     resource: "/raw/kc-skill-vault-share.md"
   - id: kc-stability
     resource: "/raw/kc-STABILITY.md"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T02:00:00Z" }
+  - id: kc-benchmarks
+    resource: "/raw/kc-benchmarks.md"
+  - id: kc-cloudrun-mcp
+    resource: "/raw/kc-cloudrun-mcp-README.md"
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T03:45:00Z" }
 x-kc-complements:
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
@@ -57,6 +61,6 @@ verified:
 [^kc-stability]: `raw/kc-STABILITY.md` §1, §4.
 
 ## 关联知识节点
-- 源摘要：[KC Core Skills & Workspace Rules Digest](../sources/kc-core-skills-and-rules.md)
+- 源摘要：[KC Core Skills & Workspace Rules Digest](../sources/kc-core-skills-and-rules.md) · [KC Benchmarks Digest (`vault-eval`)](../sources/kc-benchmarks.md) · [KC Cloud Run MCP Server Digest](../sources/kc-cloudrun-mcp.md)
 - 概念：[4-Layer OKF v0.3 Vault Architecture](four-layer-okf-vault-architecture.md)
 - 模式：[CLI Permission Boundaries & Parameters](../patterns/cli-permission-boundaries-and-params.md)

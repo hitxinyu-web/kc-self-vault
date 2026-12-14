@@ -18,6 +18,8 @@ description: "Google Knowledge Compiler (v1.4.3) 与 Open Knowledge Format (OKF 
 | [Knowledge Compiler README、STABILITY 与 pyproject 摘要](wiki/sources/kc-readme-and-stability.md) | `l1` · `reference` | KC v1.4.3 总览、1.x 冻结契约（13 CLI/退出码/离线证明）、`vault-eval` 基准与可选 Opt-In MCP Server 摘要。 |
 | [WikiSkill 框架规范摘要](wiki/sources/kc-wikiskill-framework.md) | `l3` · `reference` | WikiSkill 论文 (arXiv:2608.27454) 三层解耦与非对称回滚规范摘要。 |
 | [KC 核心技能与工作区规则摘要](wiki/sources/kc-core-skills-and-rules.md) | `l2` · `reference` | `rules/AGENTS.md` 与 5 个核心技能协议摘要及上游 v0.2 残留实证。 |
+| [KC 两层图谱评测基准摘要 (`vault-eval`)](wiki/sources/kc-benchmarks.md) | `l2` · `reference` | Layer A 离线 4-arm 消融、Layer B 实时 LLM 问答、100/500 节点规模压测与隐私隔离门禁一手摘要。 |
+| [KC Cloud Run 多租户 MCP Server 摘要](wiki/sources/kc-cloudrun-mcp.md) | `l2` · `reference` | 多租户 GCS 隔离、5 种认证模式、9 个 MCP 工具、双向 SEP-1865 MCP App 与异步编译 Worker 一手摘要。 |
 
 ---
 

@@ -5,7 +5,7 @@ Compiled knowledge directory for this OKF v0.3 bundle (see [Master Index](../ind
 ## Sections
 
 - `wiki/sources/`:
-  - [okf-v03-spec](sources/okf-v03-spec.md) · [kc-readme-and-stability](sources/kc-readme-and-stability.md) · [kc-wikiskill-framework](sources/kc-wikiskill-framework.md) · [kc-core-skills-and-rules](sources/kc-core-skills-and-rules.md)
+  - [okf-v03-spec](sources/okf-v03-spec.md) · [kc-readme-and-stability](sources/kc-readme-and-stability.md) · [kc-wikiskill-framework](sources/kc-wikiskill-framework.md) · [kc-core-skills-and-rules](sources/kc-core-skills-and-rules.md) · [kc-benchmarks](sources/kc-benchmarks.md) · [kc-cloudrun-mcp](sources/kc-cloudrun-mcp.md)
 - `wiki/entities/`:
   - [open-knowledge-format](entities/open-knowledge-format.md) · [knowledge-compiler](entities/knowledge-compiler.md)
 - `wiki/concepts/`:
