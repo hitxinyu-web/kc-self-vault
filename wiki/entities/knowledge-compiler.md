@@ -16,7 +16,11 @@ sources:
     resource: "/raw/kc-STABILITY.md"
   - id: kc-pyproject
     resource: "/raw/kc-pyproject.toml"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T02:00:00Z" }
+  - id: kc-benchmarks
+    resource: "/raw/kc-benchmarks.md"
+  - id: kc-cloudrun-mcp
+    resource: "/raw/kc-cloudrun-mcp-README.md"
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T03:45:00Z" }
 x-kc-extends:
   - "/wiki/entities/open-knowledge-format.md"
 verified:
@@ -46,7 +50,7 @@ verified:
 [^kc-stability]: `raw/kc-STABILITY.md`.
 
 ## 关联知识节点
-- 源摘要：[KC README, STABILITY & pyproject Digest](../sources/kc-readme-and-stability.md)
+- 源摘要：[KC README, STABILITY & pyproject Digest](../sources/kc-readme-and-stability.md) · [KC Benchmarks Digest (`vault-eval`)](../sources/kc-benchmarks.md) · [KC Cloud Run MCP Server Digest](../sources/kc-cloudrun-mcp.md)
 - 实体：[Open Knowledge Format](open-knowledge-format.md)
 - 概念：[4-Layer OKF v0.3 Vault Architecture](../concepts/four-layer-okf-vault-architecture.md) · [WikiSkill Asymmetric Rollback](../concepts/wikiskill-asymmetric-rollback.md)
 - 模式：[CLI Permission Boundaries & Parameters](../patterns/cli-permission-boundaries-and-params.md) · [KC Toolchain Dependencies & Limitations](../patterns/kc-toolchain-dependencies-and-limits.md)
