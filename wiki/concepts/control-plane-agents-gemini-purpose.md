@@ -19,6 +19,9 @@ x-kc-complements:
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
   - "/wiki/patterns/gemini-protocol-overwrite-and-guardrails.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-14T02:44:11Z"
 ---
 
 # 💡 Control Plane: AGENTS.md vs. GEMINI.md vs. purpose.md

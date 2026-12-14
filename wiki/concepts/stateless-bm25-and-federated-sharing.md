@@ -20,6 +20,9 @@ generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T02:00:00Z" }
 x-kc-complements:
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-14T02:44:11Z"
 ---
 
 # 💡 Stateless Okapi BM25, Retrieval Funnel & Federated DLP Sharing

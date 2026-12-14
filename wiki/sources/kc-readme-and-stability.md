@@ -21,6 +21,9 @@ sources:
     resource: "/raw/kc-pyproject.toml"
     title: "Knowledge Compiler pyproject.toml"
 generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T02:00:00Z" }
+verified:
+  - by: "human:author"
+    at: "2026-12-14T02:44:10Z"
 ---
 
 # 📥 Knowledge Compiler README, STABILITY & pyproject Digest

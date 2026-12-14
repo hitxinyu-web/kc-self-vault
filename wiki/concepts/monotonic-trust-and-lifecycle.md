@@ -19,6 +19,9 @@ x-kc-extends:
   - "/wiki/entities/open-knowledge-format.md"
 x-kc-complements:
   - "/wiki/concepts/tri-state-fact-correction-sweep.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-14T02:44:11Z"
 ---
 
 # 💡 Monotonic Trust, Actors & Fail-Closed Lifecycle (OKF v0.3)

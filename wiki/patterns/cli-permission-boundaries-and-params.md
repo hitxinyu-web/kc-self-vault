@@ -19,6 +19,9 @@ x-kc-complements:
   - "/wiki/concepts/control-plane-agents-gemini-purpose.md"
   - "/wiki/concepts/tri-state-fact-correction-sweep.md"
   - "/wiki/concepts/stateless-bm25-and-federated-sharing.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-14T02:44:11Z"
 ---
 
 # 🛠️ Pattern: CLI Permission Boundaries, Trigger Modes & Core Parameters

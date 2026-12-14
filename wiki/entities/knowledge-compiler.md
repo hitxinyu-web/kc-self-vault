@@ -19,6 +19,9 @@ sources:
 generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T02:00:00Z" }
 x-kc-extends:
   - "/wiki/entities/open-knowledge-format.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-14T02:44:10Z"
 ---
 
 # 🏢 Google Cloud Knowledge Compiler (v1.4.3)

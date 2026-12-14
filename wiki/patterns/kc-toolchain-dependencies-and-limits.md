@@ -22,6 +22,9 @@ x-kc-contradicts:
   - "/wiki/sources/kc-core-skills-and-rules.md"
 x-kc-complements:
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-14T02:44:11Z"
 ---
 
 # 🛠️ Pattern: KC Toolchain Dependencies, Limitations & Upstream Drift
