@@ -1,9 +1,9 @@
 ---
 title: "Stateless Okapi BM25, Retrieval Funnel & Federated DLP Sharing"
 type: concept
-description: "纯 Python 标准库 Okapi BM25 评分加权与 <untrusted-snippet> 防注入围栏、两档渐进检索漏斗，以及多卷联邦 (--federated) 与 Fail-Closed DLP 脱敏共享机制。"
+description: "纯 Python 标准库 Okapi BM25 评分加权、可选 1-hop 认识论图谱扩展 (--expand-hops 1) 与防注入围栏、两档渐进检索漏斗，以及多卷联邦 (--federated) 与 Fail-Closed DLP 脱敏共享机制。"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-14"
 tags:
   - tool/knowledge-compiler
   - depth/l2-operations
@@ -16,7 +16,7 @@ sources:
     resource: "/raw/kc-skill-vault-share.md"
   - id: kc-stability
     resource: "/raw/kc-STABILITY.md"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-08T12:53:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T02:00:00Z" }
 x-kc-complements:
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
@@ -26,9 +26,9 @@ x-kc-complements:
 
 ## TL;DR
 - **Okapi BM25 不是开源组件依赖**：`vault_query.py` 用纯 Python 标准库手写（`k1=1.5, b=0.75`，支持 `CamelCase` 拆分与 CJK 二元组），在 `$VAULT/` 内写 **0 个 `.sqlite` 文件**。[^kc-stability]
-- **多字段与类型加权**：字段权重 `title 3.0x > aliases 2.5x > tags 2.0x > headings 1.5x > body 1.0x`；类型系数 `concepts/patterns 1.2x`、普通 `wiki/ 1.0x`、`raw/ 0.7x`（`--include-raw`）、`deprecated/archived/superseded 0.4x`。[^skill-query]
-- **`<untrusted-snippet>` 防注入围栏**：传 `--include-raw` 时，所有 `raw/` 摘录强制包入 `<untrusted-snippet source="raw/...">`，声明为不可信数据以阻断间接 Prompt 注入。[^skill-query]
-- **两档渐进检索漏斗**：轻量日常查小库先读 `index.md` 一眼定位；进入 `/vault-query` 后串行执行 `purpose.md → index.md → vault_query.py --json → 1/2-hop 顺链读全文`。[^skill-query]
+- **多字段与类型加权 + 可选 1-Hop 认识论图谱扩展（`--expand-hops 1`）**：字段权重 `title 3.0x > aliases 2.5x > tags 2.0x > headings 1.5x > body 1.0x`；类型系数 `concepts/patterns 1.2x`、普通 `wiki/ 1.0x`、`raw/ 0.7x`（`--include-raw`）、`deprecated/archived/superseded 0.4x`。`v1.4.3` 新增向后兼容的 `--expand-hops 1`（默认 `0`，同时覆盖 `vault-query` 与 MCP `kc_query_vault`），沿 `SUPERSEDES`/`CONTRADICTS`/`CORROBORATES`/`EXTENDS`/`COMPLEMENTS` 展开 1 跳，将活跃替代页提权于 `deprecated` 陷阱之上并输出结构化 `epistemic_alerts`（`starter-vault` 基准：Recall@1 `90.3% → 96.8%`、MRR `0.944 → 0.984`、Deprecation Win `93.3% → 100.0%`、Epistemic Discovery `0.0% → 100.0%`）。[^skill-query][^kc-stability]
+- **双层防注入围栏**：CLI 传 `--include-raw` 时，所有 `raw/` 摘录强制包入 `<untrusted-snippet source="raw/...">`；Cloud Run MCP `kc_read_note`/`kc_query_vault` 返回 `raw/` 内容时亦包入 `<untrusted-source path="raw/...">`（`untrusted_source: true`），声明为不可信数据以阻断间接 Prompt 注入。[^skill-query]
+- **两档渐进检索漏斗**：轻量日常查小库先读 `index.md` 一眼定位；进入 `/vault-query` 后串行执行 `purpose.md → index.md → vault_query.py --json（多跳/废弃/冲突加 --expand-hops 1）→ 1/2-hop 顺链读全文`。[^skill-query]
 - **Fail-Closed 联邦共享（`/vault-share`）**：仅外发 `wiki/concepts/` 与 `wiki/patterns/`；`raw/`、`wiki/entities/` 与 HR 敏感词硬阻断，私有实体链接自动改写为行业原型词，本地路径擦除为 `/workspace/...`。[^skill-share]
 
 ## 第一性原理与定义
@@ -44,7 +44,9 @@ x-kc-complements:
 | `pattern` | `wiki/patterns/` | **共享模式库一等公民**，优先反哺跨团队 |
 
 ## 实操约束与反例
-- **联邦命令**：`vault-query "<query>" --vault ./biz-vault --federated --patterns-path ./kc-self-vault --json`（本 `kc-self-vault` 即可直接作为零泄露的公共 `--patterns-path`）。
+- **图谱扩展与联邦命令**：
+  - 1-hop 认识论扩展：`vault-query "<query>" --vault ./kc-self-vault --expand-hops 1 --json`（增量输出 `expand_hops`、`epistemic_alerts` 及单条 `graph_boost`、`graph_expanded`、`via_edges`）
+  - 多卷联邦检索：`vault-query "<query>" --vault ./biz-vault --federated --patterns-path ./kc-self-vault --json`（本 `kc-self-vault` 即可直接作为零泄露的公共 `--patterns-path`）
 - **离线证明**：内置 `test_gate1_offline_plane1_socket_blocked` 通过 monkeypatch `socket.socket` 强抛异常，独立证明本地检索与编译 100% 离线。
 
 [^skill-query]: `raw/kc-skill-vault-query.md`.

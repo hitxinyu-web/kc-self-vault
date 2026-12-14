@@ -1,10 +1,10 @@
-# 🧠 `kc-self-vault` — Google Knowledge Compiler (v1.3.2) × OKF v0.3 Self-Hosting Wiki
+# 🧠 `kc-self-vault` — Google Knowledge Compiler (v1.4.3) × OKF v0.3 Self-Hosting Wiki
 
 > 📖 **[全屏 Markdown 知识门户 → hitxinyu-web.github.io/kc-self-vault](https://hitxinyu-web.github.io/kc-self-vault/)** · 🌐 **[60 FPS 3D WebGL 知识图谱 → /graph.html](https://hitxinyu-web.github.io/kc-self-vault/graph.html)** · `OKF v0.3` · `Apache-2.0`
 >
-> **用 [GoogleCloudPlatform/knowledge-compiler](https://github.com/GoogleCloudPlatform/knowledge-compiler) (`v1.3.2`) 自举编译它自身与上游协议 [open-knowledge-format/open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) (`OKF v0.3`)**。
+> **用 [GoogleCloudPlatform/knowledge-compiler](https://github.com/GoogleCloudPlatform/knowledge-compiler) (`v1.4.3`) 自举编译它自身与上游协议 [open-knowledge-format/open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) (`OKF v0.3`)**。
 >
-> 本仓库采用 **「单一权威图谱 + 人机双消费面」** 设计：底层 `wiki/` 15 篇原子笔记同时服务于 **AI Agent（经 `index.md` + `purpose.md` + BM25 `vault-query`）** 与 **人类学习者（经本页 L1 → L2 → L3 路线图与 3D WebGL 图谱）**，零重复正文、零私有信息、通过 `vault-lint --strict` + 上游 OKF `validate.py --strict` + DLP 三重门禁。
+> 本仓库采用 **「单一权威图谱 + 人机双消费面」** 设计：底层 `wiki/` 16 篇原子笔记（加 1 份技能演进账本）同时服务于 **AI Agent（经 `index.md` + `purpose.md` + BM25 `vault-query --expand-hops 1`）** 与 **人类学习者（经本页 L1 → L2 → L3 路线图与 3D WebGL 图谱）**，零重复正文、零私有信息、通过 `vault-lint --strict` + 上游 OKF `validate.py --strict` + DLP 三重门禁。
 
 ---
 
@@ -13,7 +13,7 @@
 *以下路线图只做结构编排，全部链接直达底层单一权威 `wiki/` 笔记（每篇顶部均配 3–5 条 `TL;DR`）：*
 
 ### 🟢 L1 · 快速上手层（15 min · 建立心智模型与体感）
-1. **分清协议与工具**：[Open Knowledge Format (OKF)](wiki/entities/open-knowledge-format.md) vs. [Google Cloud Knowledge Compiler (v1.3.2)](wiki/entities/knowledge-compiler.md)
+1. **分清协议与工具**：[Open Knowledge Format (OKF)](wiki/entities/open-knowledge-format.md) vs. [Google Cloud Knowledge Compiler (v1.4.3)](wiki/entities/knowledge-compiler.md)
 2. **看懂四层编译栈**：[4-Layer OKF v0.3 Vault Architecture](wiki/concepts/four-layer-okf-vault-architecture.md)（含 `raw/` 提取伴生稿分层辨析）
 3. **官方总览速查**：[KC README, STABILITY & pyproject Digest](wiki/sources/kc-readme-and-stability.md)
 

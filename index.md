@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: "kc-self-vault 主索引 (Master Index)"
-description: "Google Knowledge Compiler (v1.3.2) 与 Open Knowledge Format (OKF v0.3) 自举知识卷总目录，覆盖源摘要、实体、核心概念、工程模式与顶层综合。"
+description: "Google Knowledge Compiler (v1.4.3) 与 Open Knowledge Format (OKF v0.3) 自举知识卷总目录，覆盖源摘要、实体、核心概念、工程模式与顶层综合。"
 ---
 
 # 🗂️ 主索引（`kc-self-vault` Master Index）
@@ -15,7 +15,7 @@ description: "Google Knowledge Compiler (v1.3.2) 与 Open Knowledge Format (OKF 
 | 源摘要 | 深度 · Diátaxis | 一句话摘要 |
 | :--- | :--- | :--- |
 | [Open Knowledge Format (OKF v0.3) 原典摘要](wiki/sources/okf-v03-spec.md) | `l3` · `reference` | OKF v0.3 原典五大认识论支柱、RFC 3986 链接与 Actor 规范摘要。 |
-| [Knowledge Compiler README、STABILITY 与 pyproject 摘要](wiki/sources/kc-readme-and-stability.md) | `l1` · `reference` | KC v1.3.2 总览、1.x 冻结契约（12 CLI/退出码/离线证明）与依赖清单摘要。 |
+| [Knowledge Compiler README、STABILITY 与 pyproject 摘要](wiki/sources/kc-readme-and-stability.md) | `l1` · `reference` | KC v1.4.3 总览、1.x 冻结契约（13 CLI/退出码/离线证明）、`vault-eval` 基准与可选 Opt-In MCP Server 摘要。 |
 | [WikiSkill 框架规范摘要](wiki/sources/kc-wikiskill-framework.md) | `l3` · `reference` | WikiSkill 论文 (arXiv:2608.27454) 三层解耦与非对称回滚规范摘要。 |
 | [KC 核心技能与工作区规则摘要](wiki/sources/kc-core-skills-and-rules.md) | `l2` · `reference` | `rules/AGENTS.md` 与 5 个核心技能协议摘要及上游 v0.2 残留实证。 |
 
@@ -26,7 +26,7 @@ description: "Google Knowledge Compiler (v1.3.2) 与 Open Knowledge Format (OKF 
 | 实体 | 深度 · Diátaxis | 核心定位 |
 | :--- | :--- | :--- |
 | [Open Knowledge Format (OKF)](wiki/entities/open-knowledge-format.md) | `l1` · `explanation` | 开放、厂商无关的 OKF v0.3 知识包规范与独立校验器仓库。 |
-| [Google Cloud Knowledge Compiler (v1.3.2)](wiki/entities/knowledge-compiler.md) | `l1` · `explanation` | Google Cloud 开源本地优先 OKF v0.3 编译器、10 技能、12 CLI 与 3D WebGL 图谱。 |
+| [Google Cloud Knowledge Compiler (v1.4.3)](wiki/entities/knowledge-compiler.md) | `l1` · `explanation` | Google Cloud 开源本地优先 OKF v0.3 编译器、10 技能、13 CLI（含 `vault-eval`）、可选 Opt-In MCP 与 3D WebGL 图谱。 |
 
 ---
 
@@ -39,7 +39,7 @@ description: "Google Knowledge Compiler (v1.3.2) 与 Open Knowledge Format (OKF 
 | [单调信任、Actor 与 Fail-Closed 生命周期](wiki/concepts/monotonic-trust-and-lifecycle.md) | `l2` · `explanation` | `verified[].at >= generated.at` 单调信任、废弃链与 Fail-Closed `stale_after`。 |
 | [三态事实纠偏扫改 (`vault-correct`)](wiki/concepts/tri-state-fact-correction-sweep.md) | `l2` · `howto` | `/vault-correct` 三态扫改、5 条硬护栏、语法遮罩与 SHA-256 原子 CAS。 |
 | [WikiSkill 非对称回滚与技能演进](wiki/concepts/wikiskill-asymmetric-rollback.md) | `l3` · `explanation` | 回滚 `SKILL.md` 永不回滚 `skill-impact.md`、失败模式隔离与人工红线。 |
-| [无状态 Okapi BM25、两档检索漏斗与联邦 DLP 共享](wiki/concepts/stateless-bm25-and-federated-sharing.md) | `l2` · `explanation` | 纯 stdlib BM25 降权与 `<untrusted-snippet>` 围栏、两档检索漏斗与联邦 DLP。 |
+| [无状态 Okapi BM25、两档检索漏斗与联邦 DLP 共享](wiki/concepts/stateless-bm25-and-federated-sharing.md) | `l2` · `explanation` | 纯 stdlib BM25、1-hop 认识论图谱扩展（`--expand-hops 1`）、防注入围栏、两档检索漏斗与联邦 DLP。 |
 
 ---
 
@@ -47,7 +47,7 @@ description: "Google Knowledge Compiler (v1.3.2) 与 Open Knowledge Format (OKF 
 
 | 模式 | 深度 · Diátaxis | 摘要 |
 | :--- | :--- | :--- |
-| [CLI 人机权限边界、触发模式与核心参数速查](wiki/patterns/cli-permission-boundaries-and-params.md) | `l2` · `reference` | 12 CLI 人机权限边界（10 双用 vs. 2 纯人工）、触发模式与 4 大 CLI 参数速查。 |
+| [CLI 人机权限边界、触发模式与核心参数速查](wiki/patterns/cli-permission-boundaries-and-params.md) | `l2` · `reference` | 13 CLI 人机权限边界（10 双用 vs. 1 CI 评测 `vault-eval` vs. 2 纯人工）、触发模式与 5 大 CLI 参数速查。 |
 | [KC 工具链依赖矩阵、6 大局限与上游漂移](wiki/patterns/kc-toolchain-dependencies-and-limits.md) | `l2` · `howto` | 依赖降级矩阵、PDF 抽图丢失等 6 大局限与上游 v0.2 漂移矛盾 (`x-kc-contradicts`)。 |
 | [防止 `GEMINI.md` 上游协议覆写与漂移](wiki/patterns/gemini-protocol-overwrite-and-guardrails.md) | `l2` · `howto` | 定制 `GEMINI.md` 误洗 5 项上游不变量的根因复盘与四道机械防复发防线。 |
 

@@ -14,7 +14,7 @@ sources:
     resource: "/raw/kc-rules-AGENTS.md"
   - id: kc-stability
     resource: "/raw/kc-STABILITY.md"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-08T12:53:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T02:00:00Z" }
 x-kc-complements:
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
@@ -38,7 +38,7 @@ x-kc-complements:
 | :--- | :--- | :--- | :--- |
 | **`rules/AGENTS.md`** | 随插件安装；非 Antigravity 宿主（Codex/Cursor/DSH）需拷到**工作区根 `AGENTS.md`**，会话启动自动注入 | 每次会话启动时自动路由 | 仅复制 `skills/*` 漏拷 `AGENTS.md` 导致全局规则失活 |
 | **`vault/GEMINI.md`** | `vault-init` 生成在 Vault 根，随库 Git 托管 | 直接打开 Vault 根时自动注入；子目录嵌套时需显式引导读取 | 引擎与子目录 `vault/` 分离时，若 `SKILL.md` 未读取它会导致 `x-kc-*` 规则断层 |
-| **`vault/purpose.md`** | `vault-init` 生成在 Vault 根，团队持续维护 | `/ingest` Pass 1、`/vault-query` Step 1.1、`/wikiskill` | 长期保留空模板导致编译缺乏主线，滑向博尔赫斯地图陷阱 |
+| **`vault/purpose.md`** | `vault-init` 生成在 Vault 根，团队持续维护 | `/ingest` Pass 1、`/vault-query` Step 1.1、`/wikiskill` 及可选 Cloud Run `compiler_worker.py` | 长期保留空模板导致编译缺乏主线，滑向博尔赫斯地图陷阱 |
 
 ## 实操约束与反例
 - 新建任何 Vault 后，**第一步应先填写 `purpose.md` 的官方 3 段骨架**（Active Projects / Core Pillars / Open Theses），再执行 `/ingest`。
