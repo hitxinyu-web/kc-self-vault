@@ -18,6 +18,9 @@ generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T03:45:00Z" }
 x-kc-complements:
   - "/wiki/sources/kc-readme-and-stability.md"
   - "/wiki/concepts/stateless-bm25-and-federated-sharing.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-14T03:59:13Z"
 ---
 
 # 📥 Knowledge Compiler Cloud Run Tenant-Isolated MCP Server Digest

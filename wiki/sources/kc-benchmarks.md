@@ -20,6 +20,9 @@ x-kc-corroborates:
   - "/wiki/synthesis/kc-self-hosting-architecture-synthesis.md"
 x-kc-complements:
   - "/wiki/sources/kc-readme-and-stability.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-14T03:59:13Z"
 ---
 
 # 📥 Knowledge Compiler Evaluation & Benchmarks Digest (`vault-eval`)

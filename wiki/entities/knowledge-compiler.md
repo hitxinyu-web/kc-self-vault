@@ -25,7 +25,7 @@ x-kc-extends:
   - "/wiki/entities/open-knowledge-format.md"
 verified:
   - by: "human:author"
-    at: "2026-12-14T02:44:10Z"
+    at: "2026-12-14T03:59:13Z"
 ---
 
 # 🏢 Google Cloud Knowledge Compiler (v1.4.3)

@@ -26,7 +26,7 @@ x-kc-complements:
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
 verified:
   - by: "human:author"
-    at: "2026-12-14T02:44:11Z"
+    at: "2026-12-14T03:59:13Z"
 ---
 
 # 💡 Stateless Okapi BM25, Retrieval Funnel & Federated DLP Sharing
