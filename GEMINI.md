@@ -1,33 +1,79 @@
 # Vault Schema & Knowledge Compiler Protocol (GEMINI.md)
 
-Welcome to **`kc-self-vault`** — a clean-room, open-source **OKF v0.3** knowledge bundle maintained under Andrej Karpathy's compiled LLM-Wiki paradigm (*Obsidian/GitHub is the IDE, the LLM is the maintenance programmer, and the markdown wiki is the persistent codebase*).
+Welcome to **`kc-self-vault`** — a clean-room, open-source **Knowledge Compiler** vault. This repository is maintained collaboratively where **Obsidian/GitHub is the IDE, the LLM is the maintenance programmer, and the markdown wiki is the persistent codebase**.
+
+This vault follows the open standard defined by the **Open Knowledge Format (OKF v0.3)** and Andrej Karpathy's compiled LLM-wiki paradigm.
 
 ---
 
-## 🏛 Architecture & Layering (4-Layer OKF v0.3 Stack)
+## 🏛 Architecture & Layering
 
-1. **Layer 0 (`purpose.md`)**: Teleology Anchor (active projects, pillars, open theses, clean-room boundary).
-2. **Layer 1 (`raw/`)**: Immutable public primary sources (`raw/*.md`, `raw/*.toml`, `raw/assets/`). Never edit `raw/`.
-3. **Layer 2 (`wiki/`)**: Compiled semantic graph (`wiki/sources/`, `wiki/entities/`, `wiki/concepts/`, `wiki/patterns/`, `wiki/synthesis/`, `wiki/index.md`, `wiki/skill-impact.md`).
-4. **Layer 3 (`.`)**: Progressive-disclosure root anchors (`index.md` declaring `okf_version: "0.3"`, frontmatter-free `log.md`, `GEMINI.md`, and human-facing `README.md`).
+1. **`raw/` (Raw Sources — Layer 1)**:
+   - Immutable public primary source materials (`raw/*.md`, `raw/*.toml`, clipped web articles, papers, transcripts, PDFs, raw notes).
+   - The LLM reads from these files as the source of truth, but **never modifies them**.
+   - `raw/assets/`: Downloaded local images, diagrams, and attachments.
+
+2. **`wiki/` (Persistent Knowledge Base — Layer 2)**:
+   - Structured, interlinked markdown pages completely maintained by the LLM.
+   - `wiki/sources/`: Distilled summaries of ingested sources with key takeaways, quotes, and metadata.
+   - `wiki/entities/`: Entity dossiers (people, organizations, platforms, products, tools).
+   - `wiki/concepts/`: Topic/concept deep-dives, theories, architectural patterns.
+   - `wiki/patterns/`: Reusable engineering patterns, CLI/parameter matrices, and troubleshooting invariants.
+   - `wiki/synthesis/`: Cross-cutting analyses, comparisons, thesis documents, and durable query answers.
+   - `wiki/index.md` & `wiki/skill-impact.md`: Wiki sub-index and asymmetric rollback skill ledger.
+
+3. **Navigation & Audit (Layer 3 & Layer 0)**:
+   - `purpose.md` (Layer 0): Teleology Anchor (active projects, architectural pillars, open theses, clean-room boundary).
+   - `index.md`: Content-oriented master index declaring `okf_version: "0.3"` and categorizing all wiki pages with one-line summaries (supporting progressive disclosure).
+   - `log.md`: Chronological audit log (no frontmatter, `## YYYY-MM-DD` date headings newest-first per OKF v0.3 §9) tracking all vault operations (`ingest`, `query`, `lint`, `refactor`).
+   - `README.md` & `GEMINI.md`: Human-facing L1→L2→L3 learning portal and this vault protocol.
 
 ---
 
-## 📐 OKF v0.3 Metadata & Dual-Audience Tagging Contract
+## 📐 Note Formatting & OKF v0.3 Metadata Standard
 
-Every compiled note in `wiki/` MUST include valid YAML frontmatter:
-- Required: `title`, `type` (`source-summary` | `entity` | `concept` | `pattern` | `synthesis`), `description`, `created`, `updated`, `tags`, `status` (`draft` | `stable` | `deprecated`), `sources` (`[{ id, resource }]`), `generated: { by: "<producer>/<ver>", at: "YYYY-MM-DDTHH:MM:SSZ" }`.
-- **Trust-Tier Integrity (§5.3)**: Omit `verified:` on agent-authored notes until explicit human review (`vault-lint --approve-human <note> --actor human:<handle>`).
-- **Dual-Audience Tags (Human Depth × Diátaxis Quadrant)**:
-  - Depth: `depth/l1-quickstart` | `depth/l2-operations` | `depth/l3-principles`
-  - Diátaxis: `diataxis/tutorial` | `diataxis/howto` | `diataxis/reference` | `diataxis/explanation`
-- **Epistemic Edges (§4.1)**: Use `x-kc-corroborates`, `x-kc-complements`, `x-kc-extends`, `x-kc-contradicts`, `x-kc-supersedes` with leading-`/` bundle-root paths (e.g., `"/wiki/concepts/monotonic-trust-and-lifecycle.md"`).
-- **Portable Links (§6)**: Use RFC 3986 `%20`-encoded relative Markdown links (`[Label](../concepts/target.md)`). Never escape `|` inside Markdown tables.
+Every note created in `wiki/` must include YAML frontmatter compliant with **OKF v0.3**:
+
+```yaml
+---
+title: "Note Title"
+type: entity | concept | pattern | source-summary | synthesis
+description: "One-sentence summary of this concept."
+created: "YYYY-MM-DD"
+updated: "YYYY-MM-DD"
+tags:
+  - domain/topic
+  - depth/l2-operations
+  - diataxis/explanation
+status: stable # draft | stable | deprecated (add superseded_by: "/wiki/..." when deprecated)
+sources:
+  - id: source-slug
+    resource: "/raw/source.md"
+generated: { by: "knowledge-compiler/antigravity", at: "YYYY-MM-DDTHH:MM:SSZ" }
+aliases: []
+---
+```
+
+> **Trust-Tier Integrity (OKF v0.3 §5.3)**: Omit `verified:` on agent-authored notes until explicit human review (`vault-lint --approve-human <note> --actor human:<handle>`). Only verification events with `verified[].at >= generated.at` confer `human-reviewed` or `machine-confirmed` trust.
+
+### Linking Rules
+- Prefer standard **OKF v0.3 relative Markdown links** (`[Label](../concepts/Target%20Name.md)`, RFC 3986 `%20`-encoded) for cross-tool portability across generic OKF consumers, GitHub, and Obsidian. Obsidian `[[wikilinks]]` remain fully supported and can be converted deterministically via `vault-lint --fix --portable-links`.
+- For typed epistemic relationships in frontmatter, use OKF v0.3 §4.1 `x-kc-*` extension keys (`x-kc-corroborates`, `x-kc-complements`, `x-kc-extends`, `x-kc-contradicts`, `x-kc-supersedes`) with bundle-root paths (`"/wiki/concepts/Target.md"`).
+- For OKF path fields (`resource`, `sources[].resource`, `superseded_by`, `computation`, `executor.resource`, `attester.resource`), start bundle-root paths with `/` (e.g. `"/raw/okf-v0.3-SPEC.md"`).
+- Ensure reciprocal connections: when note A links to note B as a key dependency/relation, verify note B reflects the relationship.
+- **Table Formatting Invariant**: Inside Markdown tables, NEVER escape the pipe character within a wikilink alias (always use `[[Target|Alias]]`, never `[[Target\|Alias]]`). Escaped pipes break Obsidian link graph resolution and vault linters.
 
 ---
 
-## ✍️ Per-Type Body Writing Contract (Cross-LLM Quality Floor)
+<!-- BEGIN: VAULT_EXTENSIONS (Append project-specific rules below; NEVER delete, compress, or overwrite the upstream OKF v0.3 protocol above) -->
 
+## 🧩 `kc-self-vault` Project Extensions
+
+### 1. Dual-Audience Tags (Human Depth × Diátaxis Quadrant)
+- **Depth**: `depth/l1-quickstart` | `depth/l2-operations` | `depth/l3-principles`
+- **Diátaxis**: `diataxis/tutorial` | `diataxis/howto` | `diataxis/reference` | `diataxis/explanation`
+
+### 2. Per-Type Body Writing Contract (Cross-LLM Quality Floor)
 To keep quality consistent across different LLMs and serve both Humans and Agents simultaneously:
 1. **Top TL;DR (Mandatory)**: Every note opens with `## TL;DR` containing **3–5 crisp bullet points** (respecting Cowan's 3–5 chunk limit for humans and countering Lost-in-the-Middle for LLMs).
 2. **Per-Type Skeleton**:
@@ -36,4 +82,7 @@ To keep quality consistent across different LLMs and serve both Humans and Agent
    - `concept`: `## TL;DR` → `## 第一性原理与定义` → `## 核心机制（表/Mermaid）` → `## 实操约束与反例` → `## 关联知识节点`
    - `pattern`: `## TL;DR` → `## 适用场景` → `## 症状/参数速查矩阵` → `## 预防不变量` → `## 关联知识节点`
    - `synthesis`: `## TL;DR` → `## 全景架构图（Mermaid）` → `## 跨域对照与漂移审计` → `## 开放论题验证` → `## 关联知识节点`
-3. **Clean-Room Rule**: Zero private company names, customer dossiers, employee names, internal domains, or local workstation absolute paths anywhere in this repository.
+
+### 3. Clean-Room & Protocol Maintenance Guardrails
+- **Clean-Room Rule**: Zero private company names, customer dossiers, employee names, internal domains, or local workstation absolute paths anywhere in this repository.
+- **Append-Only Customization Rule**: Never replace `GEMINI.md` via full-file overwrite. Always read this file first and apply incremental edits below `<!-- BEGIN: VAULT_EXTENSIONS ... -->` so upstream OKF v0.3 invariants remain intact.
