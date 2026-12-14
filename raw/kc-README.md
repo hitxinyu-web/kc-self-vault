@@ -11,7 +11,7 @@
 
 <p>
   <a href="https://googlecloudplatform.github.io/knowledge-compiler/"><strong>Live 3D Demo &#8599;</strong></a> &middot;
-  <a href="https://github.com/GoogleCloudPlatform/knowledge-compiler/releases"><strong>v1.3.2</strong></a> &middot;
+  <a href="https://github.com/GoogleCloudPlatform/knowledge-compiler/releases"><strong>v1.4.3</strong></a> &middot;
   <a href="https://github.com/GoogleCloudPlatform/knowledge-compiler/actions/workflows/ci.yml"><strong>CI</strong></a> &middot;
   <a href="https://github.com/open-knowledge-format/open-knowledge-format"><strong>OKF v0.3 Strict</strong></a> &middot;
   <a href="https://okf.md/tools/#knowledge-compiler"><strong>okf.md</strong></a> &middot;
@@ -25,6 +25,8 @@
   <a href="#compile-once-consume-anywhere">OKF v0.3 Interoperability</a> &middot;
   <a href="#interactive-60-fps-webgl-workbench">WebGL Workbench</a> &middot;
   <a href="#10-portable-agent-skills-and-cli">Skills &amp; CLI</a> &middot;
+  <a href="#reproducible-graph-benchmarks">Benchmarks</a> &middot;
+  <a href="#optional-opt-in-mcp-server">Optional MCP Server</a> &middot;
   <a href="#local-first-privacy-and-offline-proof">Offline Proof</a>
 </p>
 
@@ -164,7 +166,8 @@ Use **Knowledge Compiler** through slash commands inside your AI coding agent or
 | :--- | :--- | :--- | :--- |
 | **Multimodal Ingestion** | `/ingest` | `vault-extract` | Unpacks `.pptx`, `.pdf`, `.docx`, `.xlsx`, `.html`, `.mhtml`, and URLs into `raw/` with SHA-256 caching and a pure-stdlib OOXML fallback. |
 | **Session Distillation** | `/distill-session` | Agent workflow | Retrospectively compiles newly discovered architecture decisions, entities, and bug fixes from your chat trajectory into OKF notes. |
-| **In-Memory BM25 Search** | `/vault-query` | `vault-query` | Multi-field Okapi BM25 ranking across titles, tags, headings, and prose with duplicate detection (`--check-duplicate`) and zero index files. |
+| **In-Memory BM25 &amp; Graph Search** | `/vault-query` | `vault-query` | Multi-field Okapi BM25 ranking with opt-in 1-hop typed epistemic graph expansion (`--expand-hops 1`), duplicate detection (`--check-duplicate`), and zero index files. |
+| **Graph Evaluation &amp; Benchmarks** | *(CLI / CI)* | `vault-eval` (`make eval`) | Reproducible 4-arm retrieval/epistemic ablation, duplicate F1, `100`/`500`-node synthetic scale stress, CI thresholds, and opt-in `--llm-eval`. |
 | **Strict OKF Linting** | `/vault-lint` | `vault-lint` | Validates OKF v0.3 / v0.2 schemas, relative `.md` links, `[[wikilinks]]`, footnotes, drift (`--strict-drift`), v0.3 migration, and `--portable-links`. |
 | **Tri-State Fact Sweep** | `/vault-correct` | `vault-correct` | Safe plan-and-apply sweep that updates the canonical note, refactors living restatements into links, and preserves historical sources untouched. |
 | **60 FPS WebGL Graph** | `/vault-graph` | `vault-graph` | Serves the local 3D Orbit / 2D Force visualizer, inline Mermaid/table Reader, and Search Hub (`127.0.0.1:8765`), or exports standalone HTML. |
@@ -183,6 +186,48 @@ Use **Knowledge Compiler** through slash commands inside your AI coding agent or
 | **Gemini CLI & `SKILL.md` Harnesses** | Run `kc-install-plugin` (or copy `skills/` and `rules/AGENTS.md`) | Portable `SKILL.md` bundles + `vault-*` console scripts |
 | **Standalone CLI & CI Pipelines** | `python3 -m pip install -e ".[extract]"` | Deterministic `vault-lint --strict --json`, `vault-query`, `vault-correct`, and `vault-graph --export` |
 <!-- mdformat on -->
+
+---
+
+## Reproducible Graph Benchmarks
+
+Run `make eval` (or `vault-eval`) to reproduce our clean-room 4-arm ablation over `examples/starter-vault/` (`36` retrieval queries + `16` duplicate checks + `100`/`500`-node synthetic scale stress, zero API keys required) and optional live `gemini-3.8-flash` end-to-end QA (`--llm-eval`):
+
+<!-- mdformat off -->
+| Arm | Recall@1 | MRR | Multi-Hop@5 | Deprecation Win | Epistemic Discovery | Fact Cov@3 | Live `gemini-3.8-flash` Fact Recall |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `closed_book` *(no vault)* | — | — | — | — | — | — | 0.0% |
+| `raw-only-bm25` (`raw/`) | — | — | — | — | — | 75.3% | 54.3% |
+| `flat-markdown-bm25` (`wiki/`) | 61.3% | 0.780 | 70.0% | 60.0% | 0.0% | 95.2% | — |
+| `kc-bm25` (`vault-query`) | 90.3% | 0.944 | 100.0% | 93.3% | 0.0% | 96.8% | **82.8%** (`100%` valid cites) |
+| `kc-graph-hybrid` (`--expand-hops 1`) | **96.8%** | **0.984** | **100.0%** | **100.0%** | **100.0%** | **96.8%** | **82.8%** (`100%` valid cites) |
+<!-- mdformat on -->
+
+- **Duplicate Guard (`--check-duplicate`):** `100.0%` Precision, `100.0%` Recall, `100.0%` F1 (`16` cases).
+- **Token Reduction:** `95.2%` progressive index reduction on `examples/starter-vault/`, scaling to `97.0%` (`100` notes) and `99.4%` (`500` notes) with `0` OKF v0.3 strict errors.
+- See [`docs/benchmarks.md`](docs/benchmarks.md) for full methodology, latency tables, honest lexical abstention caveats (`20%` lexical vs. `100%` end-to-end LLM abstention), and exact commands.
+
+---
+
+## Optional Opt-In MCP Server
+
+Installing the base **Knowledge Compiler** plugin registers **zero** MCP servers automatically. All 10 skills, `vault-*` CLI commands, and the 3D WebGL Graph side pane work completely standalone without an MCP server, preserving local-first offline defaults and avoiding enterprise MCP allowlist prompts.
+
+When you want to expose vault tools to external MCP clients or host a shared, client-isolated team deployment in your own Google Cloud project, choose either **Agent Plugins 1.0.0 (`mcp.schema.json`)** opt-in template under [`deploy/cloudrun-mcp/`](deploy/cloudrun-mcp/README.md):
+
+<!-- mdformat off -->
+| Deployment Mode | Enabled By Default? | Transport & Runtime | Best For |
+| :--- | :---: | :--- | :--- |
+| **Standalone Plugin & CLI** | **Yes (Default)** | Local `SKILL.md` + `vault-*` CLI + loopback WebGL side pane | Individual engineers wanting zero background MCP processes and 100% offline local Markdown vaults. |
+| **Opt-In Local `stdio` MCP** | Opt-in ([`mcp.local.json`](deploy/cloudrun-mcp/mcp.local.json)) | Local `stdio` (`scripts/mcp_stdio.py`, zero external dependencies) | Connecting MCP-native desktop clients locally over stdin/stdout with zero network calls. |
+| **Opt-In Self-Hosted Cloud Run MCP** | Opt-in ([`mcp.remote.json`](deploy/cloudrun-mcp/mcp.remote.json)) | Cloud Run `streamable-http` (`POST /mcp`) + versioned GCS Managed Folders | Teams deploying a client-isolated, IAM / OIDC JWT / Google OAuth 2.0 / IAP authenticated MCP endpoint inside their own GCP project. |
+<!-- mdformat on -->
+
+Both MCP transports share the exact same 5 read-only tool names (`kc_list_notes`, `kc_query_vault`, `kc_read_note`, `kc_lint_vault`, `kc_get_graph_summary`), so bundled workflows stay compatible if you start locally and later move a team to Cloud Run. Cloud Run also supports **two-way Interactive MCP Apps (`text/html;profile=mcp-app`)** — `kc_get_graph_summary` binds to `ui://knowledge-compiler/graph-explorer` with SEP-1865 `ui/initialize`, light/dark host theming, lazy `tools/call -> kc_read_note` inside `connectDomains: []` CSP, and `"Ask in Chat"` (`ui/message`) — plus opt-in `kc_write_note` (BM25 duplicate guard + deterministic `index.md`/`log.md` CAS bookkeeping), create-only `kc_capture_raw` for cross-connector capture, and an optional `purpose.md`-driven `google-genai` async compiler worker (`enable_compiler_worker = false` by default).
+
+[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://console.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/GoogleCloudPlatform/knowledge-compiler&cloudshell_tutorial=deploy/cloudrun-mcp/tutorial.md)
+
+See [`deploy/cloudrun-mcp/README.md`](deploy/cloudrun-mcp/README.md) and [`deploy/cloudrun-mcp/tutorial.md`](deploy/cloudrun-mcp/tutorial.md) for architecture details, Terraform variables, and step-by-step setup.
 
 ---
 
@@ -205,6 +250,7 @@ Use **Knowledge Compiler** through slash commands inside your AI coding agent or
   - `wikiskill-error-recorder` (`PostToolUse`, **disabled by default**): Enable via `vault-hooks enable --hooks wikiskill` to capture redacted local tool failure diagnostics in `$XDG_STATE_HOME/knowledge-compiler/logs/error_traces.jsonl` (`~/.local/state/knowledge-compiler/logs/error_traces.jsonl`).
   - `vault-session-start` & `vault-stop-hook` (**disabled by default**): Enable via `vault-hooks enable` for users who explicitly back their vault with a Git `origin` remote (with OKF-aware union rebasing for `log.md` and `index.md`).
 - **1 Interactive Sidecar (`sidecars/vault_graph`)**: Local loopback 2D/3D WebGL Knowledge Graph server (`127.0.0.1:8765`).
+- **Zero Auto-Spawned MCP Servers (Opt-In Templates in `deploy/cloudrun-mcp/`)**: Base installs ship zero root `mcp.json` / `mcp_config.json` files. Teams that want MCP can opt in via Agent Plugins 1.0.0 templates [`deploy/cloudrun-mcp/mcp.local.json`](deploy/cloudrun-mcp/mcp.local.json) (local zero-dependency `stdio` via `scripts/mcp_stdio.py`) or [`deploy/cloudrun-mcp/mcp.remote.json`](deploy/cloudrun-mcp/mcp.remote.json) (self-hosted, tenant-isolated Cloud Run `streamable-http` with Terraform, versioned GCS Managed Folders, `Dockerfile`, `cloudbuild.yaml`, and Cloud Shell [`tutorial.md`](deploy/cloudrun-mcp/tutorial.md)).
 - **1 Clean-Room Starter Vault (`examples/starter-vault/`)**: 21-note / 32-file OKF v0.3 reference bundle passing official `validate.py --strict` with zero errors.
 
 </details>
@@ -223,13 +269,32 @@ Use **Knowledge Compiler** through slash commands inside your AI coding agent or
 
 ## Release History
 
-### **v1.3.2** (`Latest`)
+### **v1.4.3** (`Latest`)
+- **Reproducible Two-Layer Knowledge Graph Benchmark Harness (`scripts/vault_eval.py`, `benchmarks/starter_vault_eval.json`, `docs/benchmarks.md`, `make eval`)**: Adds a zero-dependency Layer A offline benchmark (`36` retrieval cases across single-hop, multi-hop, superseded/deprecated traps, contradiction discovery, and out-of-scope negatives + `16` duplicate-detection cases + deterministic `100`/`500`-node synthetic OKF v0.3 scale stress) with CI regression exit gates (`--fail-below-*`) and fail-closed personal-vault air-gap checks, plus an opt-in Layer B live `gemini-3.8-flash` end-to-end QA ablation (`--llm-eval`) demonstrating `82.8%` Fact Recall vs. `54.3%` raw-only and `0.0%` closed-book, `100.0%` valid citations (`0.0%` hallucinated paths), and `100.0%` out-of-scope abstention.
+- **Opt-In 1-Hop Typed Epistemic Graph Expansion (`scripts/vault_query.py`, `scripts/mcp_stdio.py`, `deploy/cloudrun-mcp/mcp_server.py`)**: Adds backward-compatible `--expand-hops 1` (default `0`) to `vault-query` and `kc_query_vault` across local `stdio` and Cloud Run MCP, traversing `SUPERSEDES`, `CONTRADICTS`, `CORROBORATES`, `EXTENDS`, and `COMPLEMENTS` edges to promote active replacements over `deprecated` traps (`93.3%` -> `100.0%` Deprecation Win Rate), lift starter-vault Recall@1 (`90.3%` -> `96.8%`) and MRR (`0.944` -> `0.984`), and attach structured `epistemic_alerts`.
+
+<details>
+<summary><strong>Previous Releases (v1.4.2 &ndash; v1.0.0)</strong></summary>
+
+### **v1.4.2**
+- **Two-Way Interactive MCP Apps Bridge & Host Light/Dark Theming (`scripts/vault_graph.py`, `deploy/cloudrun-mcp/mcp_server.py`)**: Upgrades `ui://knowledge-compiler/graph-explorer` to a two-way SEP-1865 MCP App (`ui/initialize`, `ui/notifications/size-changed`, `ui/notifications/host-context-changed`, `ui/notifications/tool-result`) with adaptive light/dark theme tokens (`:root[data-theme="light"]`, theme-aware WebGL/Canvas2D clear colors and HUD pills, plus manual toggle), lazy on-demand note reading via host `tools/call -> kc_read_note` inside `connectDomains: []` CSP, domain-neutral `"Ask in Chat"` (`ui/message`), and complete MCP tool `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) with `_meta.ui.visibility = ["model", "app"]`.
+- **Hardened Write/Capture Workflow & Prompt-Injection Fencing (`deploy/cloudrun-mcp/storage_backend.py`, `deploy/cloudrun-mcp/mcp_server.py`)**: Wraps untrusted `raw/` excerpts and bodies returned by `kc_read_note` and `kc_query_vault` inside `<untrusted-source path="raw/...">` boundaries (`untrusted_source: true`); enhances opt-in `kc_write_note` with BM25 near-duplicate detection (`check_duplicates`, `force_create`), verified caller provenance, and deterministic CAS-protected `index.md` + `log.md` bookkeeping so every write stays `vault_lint` healthy; and adds create-only `kc_capture_raw` (`if_generation_match=0`, `https://`-validated `source_uri`, `source_system`, SHA-256) for cross-connector chat capture into `raw/`.
+- **Optional Headless Async GCS Compiler Worker (`deploy/cloudrun-mcp/compiler_worker.py`, `Dockerfile.worker`, `cloudbuild.worker.yaml`, Terraform `enable_compiler_worker`)**: Adds a strictly opt-in (`enable_compiler_worker = false` default) Cloud Run v2 Job powered by the Apache-2.0 `google-genai` SDK (`gemini-3.8-flash` on Vertex AI `location="global"`) steered by each tenant's Layer-0 `purpose.md`, with per-tenant GCS compile locks (`if_generation_match=0` + 15-minute stale-lease recovery), `.eml` + binary pre-extraction, `<untrusted-source>` prompt fencing, deterministic `vault_lint --fix --migrate-v03 --portable-links` + `--strict` gates, and tenant-isolated `kc_start_compile` / `kc_get_compile_status` MCP tools.
+
+### **v1.4.1**
+- **Google OAuth 2.0 Access-Token Auth Mode & Cloud Run `invoker_iam_disabled` (`deploy/cloudrun-mcp/`)**: Adds fail-closed `google_oauth` authentication validating `Authorization: Bearer` tokens via `oauth2.googleapis.com/tokeninfo` (with SHA-256 TTL caching, verified email/domain tenant binding, and optional OAuth client ID allowlisting), switches Terraform to native Cloud Run v2 `invoker_iam_disabled` (eliminating `allUsers` IAM bindings under strict organization policies), uses GFE-safe `/health` probes, and closes HTTP/1.1 connections cleanly on pre-body `POST` rejections.
+- **Graph Topology Edge Counts, Compact MCP App Iframe Polish & MCP `405` Compliance (`deploy/cloudrun-mcp/mcp_server.py`, `scripts/mcp_stdio.py`, `scripts/vault_graph.py`)**: Fixes `kc_get_graph_summary` to read `edges` and `edge_type_counts` from `build_vault_graph()`, passes `shared/` positionally while isolating disabled shared planes from host directories, returns spec-compliant `405 Method Not Allowed` (`Allow: POST, OPTIONS`) on `GET /mcp`, displays the verified tenant slug as the graph title, and auto-collapses graph sidebars on compact embedded viewports.
+- **Day-0 Fresh-Project Deployment Polish (`deploy/cloudrun-mcp/tutorial.md`, `terraform/outputs.tf`, `README.md`)**: Bootstraps Artifact Registry via Terraform before regional `gcloud builds submit`, documents fresh-project Cloud Build SA IAM grants and `gcloud run services proxy` for zero-token-refresh local clients, and formats `mcp_client_config_snippet` cleanly without HTML-escaped angle brackets.
+
+### **v1.4.0**
+- **Opt-In Tenant-Isolated Cloud Run MCP Server & Terraform Deployment (`deploy/cloudrun-mcp/`)**: Adds a self-hosted **Model Context Protocol (`2025-06-18`)** Streamable HTTP server (`POST /mcp`, `GET /graph`, `GET /healthz`) backed by versioned Cloud Storage (GCS) Managed Folders (`tenants/<verified_tenant_id>/` + optional read-only `shared/`), fail-closed authentication (`iam_single_tenant`, `oauth_jwt` with asymmetric `RS*`/`ES*`/`EdDSA` verification, and `iap`), strict POSIX path containment, opt-in `kc_write_note` with `if_generation_match` optimistic locking, Terraform modules, `Dockerfile`, `cloudbuild.yaml`, and an interactive Cloud Shell [`tutorial.md`](deploy/cloudrun-mcp/tutorial.md).
+- **Zero-Dependency Local `stdio` MCP Server & Opt-In Agent Plugins 1.0.0 Templates (`scripts/mcp_stdio.py`, `deploy/cloudrun-mcp/mcp.local.json`, `deploy/cloudrun-mcp/mcp.remote.json`)**: Ships matching **Agent Plugins 1.0.0 (`mcp.schema.json`)** templates sharing the exact same 5 read-only tool names (`kc_list_notes`, `kc_query_vault`, `kc_read_note`, `kc_lint_vault`, `kc_get_graph_summary`) across local `stdio` and hosted Cloud Run `streamable-http`.
+- **Zero-Auto-Spawn Default Guarantee (`tests/test_cloudrun_mcp.py`)**: Installing the base plugin registers **zero** MCP servers automatically so all 10 skills, CLI tools, and the 3D WebGL Graph side pane stay 100% standalone and offline unless you explicitly opt in.
+
+### **v1.3.2**
 - **WebGL Graph UI Polish & Direct SVG DOM Cloning (`vault-graph`, `docs/demo.html`)**: Adds clean H1/directory titles for frontmatter-free sub-indexes, styled GitHub callout badges (`[!NOTE]`/`[!WARNING]`/`[!TIP]`), 2-hop visible reach stats, wider 3D orbit spacing, and direct SVG DOM cloning (`cloneNode`) in the Mermaid diagram lightbox.
 - **Stdlib HTML Parsing, Linear Tag Matching & Code Quality (`extract_source.py`, `sync_patterns.py`, `vault_graph.py`, `launcher.mjs`)**: Migrates URL HTML text/title extraction to Python's stdlib `html.parser.HTMLParser`, replaces nested-quantifier tag matching with a linear-time parser, canonicalizes local CORS origin handling and path containment checks, omits raw matched tokens from egress diagnostics, and generates synthetic test fixtures dynamically at runtime.
 - **Cross-Platform Hook Telemetry Discovery (`analyze_trace.py`, `log_tool_failure.py`, `skills/wikiskill/SKILL.md`)**: Aligns `error_traces.jsonl` discovery with platform-aware `$XDG_STATE_HOME` / `$PLUGIN_DATA` paths and surfaces fuller error snippets in trace proposals.
-
-<details>
-<summary><strong>Previous Releases (v1.3.1 &ndash; v1.0.0)</strong></summary>
 
 ### **v1.3.1**
 - **Cross-Platform Bundled Node.js Sidecar Launcher (`sidecars/vault_graph/launcher.mjs`)**: Runs the interactive 3D WebGL Graph side pane reliably across Windows, macOS, and Linux via Antigravity's bundled Node runtime, probing Python 3.9+ while skipping Windows Store stubs, enforcing `PYTHONUTF8=1` and hidden console windows (`windowsHide: true`), and serving a theme-adaptive setup page with live `POST /api/recheck` when Python is not yet installed.
