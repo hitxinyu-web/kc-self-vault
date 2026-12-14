@@ -36,8 +36,8 @@ jobs:
             --update \
             --report-out /tmp/upstream-report.md
 
-      - name: Open Draft PR for Incremental Recompile
-        if: steps.check.outputs.changed == 'true'
+      - name: Open or Update Draft PR for Incremental Recompile
+        if: steps.check.outputs.needs_attention == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -47,11 +47,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add upstream-manifest.json raw/
-          git commit -m "chore(upstream): sync changed raw/ sources (${DATE_STR})"
+          if git diff --cached --quiet; then
+            git commit --allow-empty -m "chore(upstream): review unmanaged upstream additions (${DATE_STR})"
+          else
+            git commit -m "chore(upstream): sync changed raw/ sources (${DATE_STR})"
+          fi
           git push -f origin "$BRANCH"
-          gh pr create \
-            --draft \
-            --base main \
-            --head "$BRANCH" \
-            --title "chore(upstream): incremental recompile for upstream changes (${DATE_STR})" \
-            --body-file /tmp/upstream-report.md || true
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file /tmp/upstream-report.md
+          else
+            gh pr create \
+              --draft \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(upstream): incremental recompile for upstream changes (${DATE_STR})" \
+              --body-file /tmp/upstream-report.md
+          fi

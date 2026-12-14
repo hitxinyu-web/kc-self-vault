@@ -1,5 +1,5 @@
 {
-  "manifest_version": "1.0",
+  "manifest_version": "1.1",
   "synced_at": "2026-12-14T01:51:09Z",
   "upstreams": {
     "kc": {
@@ -14,6 +14,22 @@
       "spec_version": "0.3",
       "commit_sha": "dfef2d1572aba0f9a1b7d305f6cf02836b62cce1"
     }
+  },
+  "watch_globs": {
+    "kc": [
+      "docs/*.md",
+      "deploy/*/README.md",
+      "skills/*/SKILL.md"
+    ]
+  },
+  "ignored_paths": {
+    "kc": [
+      "skills/knowledge-compiler/SKILL.md",
+      "skills/vault-graph/SKILL.md",
+      "skills/vault-lint/SKILL.md",
+      "skills/vault-pull/SKILL.md",
+      "skills/wikiskill/SKILL.md"
+    ]
   },
   "files": [
     {
@@ -45,6 +61,18 @@
       "upstream_path": "docs/wikiskill_framework.md",
       "local_path": "raw/kc-wikiskill-framework.md",
       "sha256": "653de10d08c7b636941742bd37a07cd0fdcbd77bd19c8cb9a169166b02197b80"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "docs/benchmarks.md",
+      "local_path": "raw/kc-benchmarks.md",
+      "sha256": "70e5a91f5e568596dc6ab922c865d8f445bc8469bc9e7f3d0595dcfe92ebcd51"
+    },
+    {
+      "upstream": "kc",
+      "upstream_path": "deploy/cloudrun-mcp/README.md",
+      "local_path": "raw/kc-cloudrun-mcp-README.md",
+      "sha256": "21b49160c449690b142661644e6b7596562ffdc499942a955f4efef773d7f8fa"
     },
     {
       "upstream": "kc",
