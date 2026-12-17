@@ -4,7 +4,7 @@
 >
 > **用 [GoogleCloudPlatform/knowledge-compiler](https://github.com/GoogleCloudPlatform/knowledge-compiler) (`v1.4.3`) 自举编译它自身与上游协议 [open-knowledge-format/open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) (`OKF v0.3`)**。
 >
-> 本仓库采用 **「单一权威图谱 + 人机双消费面」** 设计：底层 `wiki/` 19 篇原子笔记（加 1 份技能演进账本）同时服务于 **AI Agent（经 `index.md` + `purpose.md` + BM25 `vault-query --expand-hops 1`）** 与 **人类学习者（经本页 L1 → L2 → L3 路线图与 3D WebGL 图谱）**，零重复正文、零私有信息、通过 `vault-lint --strict` + 上游 OKF `validate.py --strict` + DLP 三重门禁。
+> 本仓库采用 **「单一权威图谱 + 人机双消费面」** 设计：底层 `wiki/` 20 篇原子笔记（加 1 份技能演进账本）同时服务于 **AI Agent（经 `index.md` + `purpose.md` + BM25 `vault-query --expand-hops 1`）** 与 **人类学习者（经本页 L1 → L2 → L3 路线图与 3D WebGL 图谱）**，零重复正文、零私有信息、通过 `vault-lint --strict` + 上游 OKF `validate.py --strict` + DLP 三重门禁。
 
 ---
 
@@ -24,7 +24,7 @@
 7. **检索漏斗与联邦脱敏**：[Stateless Okapi BM25, Retrieval Funnel & Federated DLP Sharing](wiki/concepts/stateless-bm25-and-federated-sharing.md)
 8. **权限边界与参数字典**：[Pattern: CLI Permission Boundaries, Trigger Modes & Core Parameters](wiki/patterns/cli-permission-boundaries-and-params.md)
 9. **依赖矩阵与 6 大局限**：[Pattern: KC Toolchain Dependencies, Limitations & Upstream Drift](wiki/patterns/kc-toolchain-dependencies-and-limits.md)（含真实上游 `x-kc-contradicts` 矛盾捕获）
-10. **核心技能原文摘要与工程防线**：[KC Core Skills & Workspace Rules Digest](wiki/sources/kc-core-skills-and-rules.md) · [Pattern: Preventing GEMINI.md Overwrite & Drift](wiki/patterns/gemini-protocol-overwrite-and-guardrails.md) · [Pattern: Multi-Subagent Map-Reduce Compilation (Google Antigravity Orchestrator)](wiki/patterns/multi-subagent-map-reduce-compilation.md)
+10. **核心技能原文摘要与工程防线**：[KC Core Skills & Workspace Rules Digest](wiki/sources/kc-core-skills-and-rules.md) · [Pattern: Preventing GEMINI.md Overwrite & Drift](wiki/patterns/gemini-protocol-overwrite-and-guardrails.md) · [Pattern: Multi-Subagent Map-Reduce Compilation (Google Antigravity Orchestrator)](wiki/patterns/multi-subagent-map-reduce-compilation.md) · [Pattern: Orchestrator-Driven Session Distillation (Google Antigravity Orchestrator)](wiki/patterns/orchestrator-session-distillation-workflow.md)
 
 ### 🟣 L3 · 专家级原理与架构演进层（按需深研）
 11. **OKF v0.3 原典精要**：[Open Knowledge Format (OKF v0.3) Specification Digest](wiki/sources/okf-v03-spec.md)

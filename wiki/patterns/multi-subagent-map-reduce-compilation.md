@@ -19,7 +19,7 @@ sources:
     resource: "/raw/kc-skill-ingest.md"
   - id: vault-gemini
     resource: "/GEMINI.md"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T04:55:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T05:05:00Z" }
 aliases:
   - "Google Antigravity Orchestrator Mode"
   - "Antigravity Orchestrator Map-Reduce Compilation"
@@ -29,6 +29,7 @@ x-kc-complements:
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
   - "/wiki/patterns/gemini-protocol-overwrite-and-guardrails.md"
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
+  - "/wiki/patterns/orchestrator-session-distillation-workflow.md"
 ---
 
 # 🛠️ Pattern: Multi-Subagent Map-Reduce Compilation (Google Antigravity Orchestrator Mode)
@@ -97,5 +98,5 @@ flowchart LR
 
 ## 关联知识节点
 - 概念：[4-Layer OKF v0.3 Vault Architecture](../concepts/four-layer-okf-vault-architecture.md) · [Stateless BM25 & Federated Sharing](../concepts/stateless-bm25-and-federated-sharing.md)
-- 模式：[Preventing GEMINI.md Overwrite & Drift](gemini-protocol-overwrite-and-guardrails.md) · [CLI Permission Boundaries & Parameters](cli-permission-boundaries-and-params.md)
+- 模式：[Preventing GEMINI.md Overwrite & Drift](gemini-protocol-overwrite-and-guardrails.md) · [CLI Permission Boundaries & Parameters](cli-permission-boundaries-and-params.md) · [Orchestrator-Driven Session Distillation & Clean-Room Publishing](orchestrator-session-distillation-workflow.md)
 - 综合：[KC Self-Hosting Architecture Synthesis & Open Theses Audit](../synthesis/kc-self-hosting-architecture-synthesis.md)
