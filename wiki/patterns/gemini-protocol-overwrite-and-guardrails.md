@@ -3,7 +3,7 @@ title: "Pattern: Preventing GEMINI.md Upstream Protocol Overwrite & Drift"
 type: pattern
 description: "定制 Vault 协议时因全文件覆写洗掉上游 DEFAULT_GEMINI_MD 5 项核心不变量的根因复盘，以及“模板分界锚点 + Append-Only 规则 + CI 机械门禁 + Git 基线”四道防复发防线。"
 created: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-17"
 tags:
   - tool/knowledge-compiler
   - pattern/troubleshooting
@@ -17,7 +17,7 @@ sources:
     resource: "/raw/kc-rules-AGENTS.md"
   - id: vault-gemini
     resource: "/GEMINI.md"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-14T01:36:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T04:55:00Z" }
 aliases:
   - "GEMINI.md Overwrite Postmortem"
   - "Vault Protocol Guardrails"
@@ -25,6 +25,7 @@ x-kc-complements:
   - "/wiki/concepts/control-plane-agents-gemini-purpose.md"
   - "/wiki/concepts/monotonic-trust-and-lifecycle.md"
   - "/wiki/patterns/kc-toolchain-dependencies-and-limits.md"
+  - "/wiki/patterns/multi-subagent-map-reduce-compilation.md"
 ---
 
 # 🛠️ Pattern: Preventing `GEMINI.md` Upstream Protocol Overwrite & Drift
@@ -68,4 +69,4 @@ x-kc-complements:
 
 ## 关联知识节点
 - 概念：[Control Plane: AGENTS.md vs. GEMINI.md vs. purpose.md](../concepts/control-plane-agents-gemini-purpose.md) · [Monotonic Trust & Lifecycle](../concepts/monotonic-trust-and-lifecycle.md)
-- 模式：[KC Toolchain Dependencies & Limitations](kc-toolchain-dependencies-and-limits.md) · [CLI Permission Boundaries & Parameters](cli-permission-boundaries-and-params.md)
+- 模式：[KC Toolchain Dependencies & Limitations](kc-toolchain-dependencies-and-limits.md) · [CLI Permission Boundaries & Parameters](cli-permission-boundaries-and-params.md) · [Multi-Subagent Map-Reduce Compilation](multi-subagent-map-reduce-compilation.md)

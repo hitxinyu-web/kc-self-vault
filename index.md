@@ -52,6 +52,7 @@ description: "Google Knowledge Compiler (v1.4.3) 与 Open Knowledge Format (OKF 
 | [CLI 人机权限边界、触发模式与核心参数速查](wiki/patterns/cli-permission-boundaries-and-params.md) | `l2` · `reference` | 13 CLI 人机权限边界（10 双用 vs. 1 CI 评测 `vault-eval` vs. 2 纯人工）、触发模式与 5 大 CLI 参数速查。 |
 | [KC 工具链依赖矩阵、6 大局限与上游漂移](wiki/patterns/kc-toolchain-dependencies-and-limits.md) | `l2` · `howto` | 依赖降级矩阵、PDF 抽图丢失等 6 大局限与上游 v0.2 漂移矛盾 (`x-kc-contradicts`)。 |
 | [防止 `GEMINI.md` 上游协议覆写与漂移](wiki/patterns/gemini-protocol-overwrite-and-guardrails.md) | `l2` · `howto` | 定制 `GEMINI.md` 误洗 5 项上游不变量的根因复盘与四道机械防复发防线。 |
+| [多子代理 Map-Reduce 知识编译（Google Antigravity Orchestrator 模式）](wiki/patterns/multi-subagent-map-reduce-compilation.md) | `l2` · `howto` | Google Antigravity Orchestrator 模式下多路只读 Distiller 并行蒸馏 + 单写者入库校验实践。 |
 
 ---
 

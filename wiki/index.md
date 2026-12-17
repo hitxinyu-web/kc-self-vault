@@ -11,7 +11,7 @@ Compiled knowledge directory for this OKF v0.3 bundle (see [Master Index](../ind
 - `wiki/concepts/`:
   - [four-layer-okf-vault-architecture](concepts/four-layer-okf-vault-architecture.md) · [control-plane-agents-gemini-purpose](concepts/control-plane-agents-gemini-purpose.md) · [monotonic-trust-and-lifecycle](concepts/monotonic-trust-and-lifecycle.md) · [tri-state-fact-correction-sweep](concepts/tri-state-fact-correction-sweep.md) · [wikiskill-asymmetric-rollback](concepts/wikiskill-asymmetric-rollback.md) · [stateless-bm25-and-federated-sharing](concepts/stateless-bm25-and-federated-sharing.md)
 - `wiki/patterns/`:
-  - [cli-permission-boundaries-and-params](patterns/cli-permission-boundaries-and-params.md) · [kc-toolchain-dependencies-and-limits](patterns/kc-toolchain-dependencies-and-limits.md) · [gemini-protocol-overwrite-and-guardrails](patterns/gemini-protocol-overwrite-and-guardrails.md)
+  - [cli-permission-boundaries-and-params](patterns/cli-permission-boundaries-and-params.md) · [kc-toolchain-dependencies-and-limits](patterns/kc-toolchain-dependencies-and-limits.md) · [gemini-protocol-overwrite-and-guardrails](patterns/gemini-protocol-overwrite-and-guardrails.md) · [multi-subagent-map-reduce-compilation](patterns/multi-subagent-map-reduce-compilation.md)
 - `wiki/synthesis/`:
   - [kc-self-hosting-architecture-synthesis](synthesis/kc-self-hosting-architecture-synthesis.md)
 
