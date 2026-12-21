@@ -11,7 +11,8 @@
 
 <p>
   <a href="https://googlecloudplatform.github.io/knowledge-compiler/"><strong>Live 3D Demo &#8599;</strong></a> &middot;
-  <a href="https://github.com/GoogleCloudPlatform/knowledge-compiler/releases"><strong>v1.4.3</strong></a> &middot;
+  <a href="https://github.com/GoogleCloudPlatform/knowledge-compiler/releases"><strong>v1.4.5</strong></a> &middot;
+  <a href="https://github.com/GoogleCloudPlatform/knowledge-compiler/discussions"><strong>Discussions</strong></a> &middot;
   <a href="https://github.com/GoogleCloudPlatform/knowledge-compiler/actions/workflows/ci.yml"><strong>CI</strong></a> &middot;
   <a href="https://github.com/open-knowledge-format/open-knowledge-format"><strong>OKF v0.3 Strict</strong></a> &middot;
   <a href="https://okf.md/tools/#knowledge-compiler"><strong>okf.md</strong></a> &middot;
@@ -34,7 +35,13 @@
 
 <br />
 
-![Compile Once into OKF v0.3, Consume Anywhere](assets/okf-ecosystem-flow.svg)
+<div align="center">
+
+[![Knowledge Compiler Starter Vault Demo — Query with 1-Hop Graph Boost, Live 3D WebGL Graph & Reader, Self-Healing Write-Correctness, and Strict OKF v0.3 Audit](assets/starter-vault-demo.gif)](https://googlecloudplatform.github.io/knowledge-compiler/demo.html)
+
+<sub><em>Recorded directly against <code>examples/starter-vault/</code> &mdash; <a href="https://googlecloudplatform.github.io/knowledge-compiler/demo.html">click to explore the live interactive 3D Starter Vault in your browser &#8599;</a></em></sub>
+
+</div>
 
 ---
 
@@ -47,7 +54,7 @@ If you work with AI assistants on complex projects, you have probably hit the sa
 - **Turn messy files and sessions into lasting memory**: Drop in slide decks, PDFs, Office docs, web pages, or notes from a working session. It compiles them into an organized library of linked Markdown notes right on your machine, so your AI assistant still knows your project context weeks later without re-uploading a single slide.
 - **Solve hard problems once and reuse them**: Capture what worked during a deep dive or architecture review, automatically scrub private details, and share clean, reusable playbooks with your team.
 - **Keep facts accurate without rewriting history**: When a requirement, target, or design changes mid-project, update the current truth across your notes while leaving original meeting notes and historical records completely untouched.
-- **Stay 100% local and portable**: Everything stays on your computer in plain UTF-8 Markdown files built on Google Cloud's open [**Open Knowledge Format (`OKF v0.3`)**](https://github.com/open-knowledge-format/open-knowledge-format) with zero cloud backend or lock-in. It works out of the box across Antigravity, Gemini CLI, Claude Code, Codex, Cursor, GitHub, and Obsidian, and includes an interactive 3D graph viewer to explore how all your ideas connect.
+- **Stay 100% local and portable**: Everything stays on your computer in plain UTF-8 Markdown files built on Google Cloud's open [**Open Knowledge Format (`OKF v0.3`)**](https://github.com/open-knowledge-format/open-knowledge-format) with zero cloud backend or lock-in. It works out of the box across Antigravity, Gemini CLI, Claude Code, Cursor, GitHub Copilot, Codex, OpenCode, Hermes Agent, OpenClaw, GitHub, and Obsidian, and includes an interactive 3D graph viewer to explore how all your ideas connect.
 
 ---
 
@@ -65,11 +72,29 @@ agy plugin install https://github.com/GoogleCloudPlatform/knowledge-compiler
 
 In the **Antigravity App** or **Antigravity for IDEs**, run `/plugin` or ask the agent to install `https://github.com/GoogleCloudPlatform/knowledge-compiler`, then open the **Vault WebGL Graph** side pane or try `/ingest`, `/distill-session`, `/vault-query`, or `/vault-lint`.
 
-> **Optional PDF CLI extra**: `.pptx`, `.docx`, `.xlsx`, `.html`, Markdown, and web URLs extract using Python's standard library alone, and Antigravity can also read PDFs natively. For offline CLI PDF extraction on machines without `pdftotext`, optionally run `python3 -m pip install pypdf`.
+> **Optional PDF CLI extra**: `.pptx`, `.docx`, `.xlsx`, `.html`, Markdown, and web URLs extract using Python's standard library alone, and Antigravity can also read PDFs natively. For offline CLI PDF extraction on machines without `pdftotext`, optionally run `python3 -m pip install pypdf` (`py -3 -m pip install pypdf` on Windows).
 
-### Option 2: Standalone CLI, CI, or Other Coding Agents
+### Option 2: Other AI Coding Agents (Gemini CLI, Claude Code, Cursor, Copilot, Codex, OpenCode, Hermes &amp; OpenClaw)
 
-Use this setup for Gemini CLI, Claude Code, Codex, Cursor, CI pipelines, or if you want `vault-lint`, `vault-query`, `vault-graph`, and full PDF/Office extras on your `$PATH`:
+The repository also ships `gemini-extension.json` and standard open `skills/<name>/SKILL.md` (`agentskills.io`) bundles so every other major agent installs cleanly in one command:
+
+<!-- mdformat off -->
+| AI Coding Agent | Native Install Command | What You Get |
+| :--- | :--- | :--- |
+| **Gemini CLI** | `gemini extensions install https://github.com/GoogleCloudPlatform/knowledge-compiler` | All 10 skills + `rules/AGENTS.md` context |
+| **Cursor, Copilot, Codex &amp; OpenCode** | `npx skills add GoogleCloudPlatform/knowledge-compiler -g` | All 10 `SKILL.md` workflows in `~/.agents/skills/` (`agentskills.io`) |
+| **Claude Code** | `npx skills add GoogleCloudPlatform/knowledge-compiler -g -a claude-code` | All 10 `SKILL.md` workflows in `~/.claude/skills/` |
+| **Hermes Agent** | `npx skills add GoogleCloudPlatform/knowledge-compiler -g -a hermes-agent` | All 10 skills in `~/.hermes/skills/` |
+| **OpenClaw** | `npx skills add GoogleCloudPlatform/knowledge-compiler -g -a openclaw` | All 10 skills in `~/.openclaw/skills/` (also reads `~/.agents/skills/`) |
+<!-- mdformat on -->
+
+> **Alternative installs**: For Gemini CLI skills only (without `rules/AGENTS.md`), run `gemini skills install https://github.com/GoogleCloudPlatform/knowledge-compiler --path skills`. For Hermes Hub tap discovery, run `hermes skills tap add GoogleCloudPlatform/knowledge-compiler`.
+>
+> **Optional CLI commands on `$PATH`**: Run `python3 -m pip install "knowledge-compiler[extract] @ git+https://github.com/GoogleCloudPlatform/knowledge-compiler.git"` (`py -3` on Windows) to install the standalone Python CLI tools (`vault-lint`, `vault-query`, `vault-correct`, `vault-extract`, and `vault-graph`) alongside skills in any agent above. Note: this non-editable install ships CLI tools only; use **Option 3** below (`git clone` + `python3 -m pip install -e ".[extract]"`) to run the universal `kc-install-plugin` installer.
+
+### Option 3: Standalone CLI, Universal Installer (`kc-install-plugin`), or CI
+
+Use this setup for CI pipelines, local development, full PDF/Office extras on your `$PATH`, or a single Python command that installs across every agent detected on your machine:
 
 ```bash
 git clone https://github.com/GoogleCloudPlatform/knowledge-compiler.git
@@ -77,38 +102,47 @@ cd knowledge-compiler
 python3 -m pip install -e ".[extract]"
 ```
 
+*(On Windows, use `py -3` instead of `python3`.)*
+
 #### 1. Explore the Included 21-Note OKF v0.3 Starter Vault
 
 The repository ships a clean-room Google Cloud architecture vault in [`examples/starter-vault/`](examples/starter-vault/index.md) (`32` total Markdown files, `434` standard inter-note relative Markdown links, `0` prose wikilinks, `57` `x-kc-*` epistemic edges, `10` inline Mermaid diagrams, `33` GFM tables, a deprecated concept with `superseded_by`, and an `Attested Computation`):
 
 ```bash
-# Audit strict OKF v0.3 conformance, relative Markdown links, [[wikilinks]], and footnotes
+# Audit strict OKF v0.3 conformance, links, and footnotes
 vault-lint examples/starter-vault --strict
 
-# Query with zero-index-file Okapi BM25 ranking (no .sqlite files created)
+# Query with zero-index-file Okapi BM25 ranking (no .sqlite files)
 vault-query "BigQuery partition pruning" --vault examples/starter-vault
 
-# Launch the 60 FPS 2D/3D WebGL Workbench & inline Mermaid/table Reader (http://127.0.0.1:8765)
+# Launch the 60 FPS 2D/3D WebGL Workbench (http://127.0.0.1:8765)
 vault-graph examples/starter-vault
 ```
 
-#### 2. Initialize or Upgrade Your Own Knowledge Vault
+#### 2. Initialize Your Vault &amp; Sync Across All Local Agents
 
 ```bash
-# Scaffold a fresh OKF v0.3 vault (bundle root '.', compiled concepts in wiki/)
+# Scaffold a fresh OKF v0.3 vault (bundle root '.', concepts in wiki/)
 vault-init --target ~/KnowledgeVault
 
-# Extract a slide deck, PDF, Office doc, or web page into raw/ (with SHA-256 caching)
+# Extract a deck, PDF, Office doc, or URL into raw/ (SHA-256 cached)
 vault-extract /path/to/architecture-deck.pptx --vault ~/KnowledgeVault
 
-# Upgrade an existing OKF v0.2 vault (index.md, log.md, bundle paths, x-kc-* keys, wiki/**/index.md)
+# Upgrade an OKF v0.2 vault (index.md, log.md, x-kc-* keys, wiki/**/index.md)
 vault-lint ~/KnowledgeVault --fix --migrate-v03
 
-# Optional: convert legacy Obsidian [[wikilinks]] into portable OKF v0.3 relative Markdown links
+# Optional: rewrite legacy [[wikilinks]] to portable OKF v0.3 .md links
 vault-lint ~/KnowledgeVault --fix --migrate-v03 --portable-links
 
-# Optional: install portable skills & enable opt-in Git sync hooks for non-Marketplace setups
+# Install into ~/.gemini/config/plugins/knowledge-compiler and link detected agents
+# (Cursor/Codex/Copilot/OpenCode/Gemini -> ~/.agents/skills;
+#  Claude Code -> ~/.claude/skills; Hermes -> ~/.hermes/skills;
+#  OpenClaw -> ~/.openclaw/skills)
 kc-install-plugin
+# Or link every cross-agent skill directory unconditionally:
+# kc-install-plugin --agents all
+
+# Optional: enable Git sync & WikiSkill hooks in the Antigravity plugin
 vault-hooks enable
 ```
 
@@ -116,13 +150,15 @@ vault-hooks enable
 
 ## Compile Once, Consume Anywhere
 
+![Compile Once into OKF v0.3, Consume Anywhere](assets/okf-ecosystem-flow.svg)
+
 Under the hood, **Knowledge Compiler** implements Google Cloud's [**Open Knowledge Format (`OKF v0.3`)**](https://github.com/open-knowledge-format/open-knowledge-format) (with full `OKF v0.2` backward compatibility) and Andrej Karpathy's compiled LLM-Wiki pattern. Agents scan a `~500`-token root `index.md` and follow 1-hop / 2-hop links instead of saturating context windows, preserving Markdown tables, inline Mermaid diagrams, footnote citations, verification freshness (`verified[].at >= generated.at`), and deprecation chains (`status: deprecated` + `superseded_by`), while passing upstream `open-knowledge-format` `validate.py --strict` with **`0 errors, 0 warnings, 0 info`**:
 
 <!-- mdformat off -->
 | Consumer | What Works Out of the Box |
 | :--- | :--- |
 | **Generic OKF v0.3 Consumers** (`validate.py`, `okf-consume`, `viz.html`, CI) | Sees the complete link graph (`bundle_root: "."`, RFC 3986 relative `.md` links, frontmatter-free `wiki/**/index.md` catalogs, `x-kc-*` §4.1 extensions, and fail-closed staleness). |
-| **AI Coding Agents** (Antigravity, Gemini CLI, Claude Code, Codex, Cursor) | Native root `plugin.json` + **10 portable `SKILL.md` workflows** + `rules/AGENTS.md` progressive-disclosure guidelines. |
+| **AI Coding Agents** (Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex, OpenCode, Hermes, OpenClaw) | Native `plugin.json`, `gemini-extension.json`, and **10 portable `SKILL.md` workflows** (`agentskills.io`) + `rules/AGENTS.md` guidelines. |
 | **Built-In 60 FPS WebGL Workbench** (`vault-graph`, `127.0.0.1:8765`) | Zero-CDN 3D Orbit & 2D Force graph, `WASD` camera flight, inline SVG Mermaid & GFM table Reader, in-memory BM25 Search Hub, and 1-click standalone HTML export. |
 | **Obsidian & GitHub** | Every inter-note link clicks straight through natively on GitHub and inside Obsidian, while remaining 100% backward-compatible with Obsidian `[[wikilinks]]` and OKF v0.2 vaults. |
 <!-- mdformat on -->
@@ -182,9 +218,13 @@ Use **Knowledge Compiler** through slash commands inside your AI coding agent or
 <!-- mdformat off -->
 | Environment | Setup | Included Surfaces |
 | :--- | :--- | :--- |
-| **Antigravity (CLI, App & IDEs)** | `agy plugin install https://github.com/GoogleCloudPlatform/knowledge-compiler` (or `/plugin`) | All 10 slash-command skills, workspace rule, opt-in hooks, and 3D WebGL Graph side pane |
-| **Gemini CLI & `SKILL.md` Harnesses** | Run `kc-install-plugin` (or copy `skills/` and `rules/AGENTS.md`) | Portable `SKILL.md` bundles + `vault-*` console scripts |
-| **Standalone CLI & CI Pipelines** | `python3 -m pip install -e ".[extract]"` | Deterministic `vault-lint --strict --json`, `vault-query`, `vault-correct`, and `vault-graph --export` |
+| **Antigravity (CLI, App &amp; IDEs)** | `agy plugin install https://github.com/GoogleCloudPlatform/knowledge-compiler` (or `/plugin`) | All 10 slash-command skills, workspace rule, opt-in hooks, and 3D WebGL Graph side pane |
+| **Gemini CLI** | `gemini extensions install https://github.com/GoogleCloudPlatform/knowledge-compiler` (or `kc-install-plugin --agents gemini`) | All 10 `SKILL.md` bundles + `rules/AGENTS.md` context |
+| **Cursor, Copilot, Codex &amp; OpenCode** | `npx skills add GoogleCloudPlatform/knowledge-compiler -g` (or `kc-install-plugin --agents cursor`) | All 10 `SKILL.md` workflows in `~/.agents/skills/` + optional `vault-*` CLI |
+| **Claude Code** | `npx skills add GoogleCloudPlatform/knowledge-compiler -g -a claude-code` (or `kc-install-plugin --agents claude`) | All 10 portable `SKILL.md` bundles in `~/.claude/skills/` |
+| **Hermes Agent** | `npx skills add GoogleCloudPlatform/knowledge-compiler -g -a hermes-agent` (or `hermes skills tap add GoogleCloudPlatform/knowledge-compiler`) | All 10 portable `SKILL.md` bundles in `~/.hermes/skills/` |
+| **OpenClaw** | `npx skills add GoogleCloudPlatform/knowledge-compiler -g -a openclaw` (or `kc-install-plugin --agents openclaw`) | All 10 portable `SKILL.md` bundles in `~/.openclaw/skills/` (or `~/.agents/skills/`) |
+| **Standalone CLI &amp; CI Pipelines** | `python3 -m pip install -e ".[extract]"` (+ `kc-install-plugin --agents all`) | Deterministic `vault-lint --strict --json`, `vault-query`, `vault-correct`, `vault-graph --export`, and universal skill sync |
 <!-- mdformat on -->
 
 ---
@@ -247,7 +287,7 @@ See [`deploy/cloudrun-mcp/README.md`](deploy/cloudrun-mcp/README.md) and [`deplo
 - **10 Agent Skills (`skills/*/SKILL.md`)**: `knowledge-compiler`, `ingest`, `distill-session`, `vault-correct`, `vault-query`, `vault-lint`, `vault-graph`, `vault-share`, `vault-pull`, and `wikiskill`.
 - **1 Workspace Rule (`rules/AGENTS.md`)**: Progressive disclosure and OKF v0.3 / v0.2 formatting guidelines.
 - **3 Lifecycle Hooks (`hooks.json`, all opt-in / disabled by default)**:
-  - `wikiskill-error-recorder` (`PostToolUse`, **disabled by default**): Enable via `vault-hooks enable --hooks wikiskill` to capture redacted local tool failure diagnostics in `$XDG_STATE_HOME/knowledge-compiler/logs/error_traces.jsonl` (`~/.local/state/knowledge-compiler/logs/error_traces.jsonl`).
+  - `wikiskill-error-recorder` (`PostToolUse`, **disabled by default**): Enable via `vault-hooks enable --hooks wikiskill` to capture redacted local tool failure diagnostics in `$XDG_STATE_HOME/knowledge-compiler/logs/error_traces.jsonl` (defaults to `~/.local/share/knowledge-compiler/logs/error_traces.jsonl`).
   - `vault-session-start` & `vault-stop-hook` (**disabled by default**): Enable via `vault-hooks enable` for users who explicitly back their vault with a Git `origin` remote (with OKF-aware union rebasing for `log.md` and `index.md`).
 - **1 Interactive Sidecar (`sidecars/vault_graph`)**: Local loopback 2D/3D WebGL Knowledge Graph server (`127.0.0.1:8765`).
 - **Zero Auto-Spawned MCP Servers (Opt-In Templates in `deploy/cloudrun-mcp/`)**: Base installs ship zero root `mcp.json` / `mcp_config.json` files. Teams that want MCP can opt in via Agent Plugins 1.0.0 templates [`deploy/cloudrun-mcp/mcp.local.json`](deploy/cloudrun-mcp/mcp.local.json) (local zero-dependency `stdio` via `scripts/mcp_stdio.py`) or [`deploy/cloudrun-mcp/mcp.remote.json`](deploy/cloudrun-mcp/mcp.remote.json) (self-hosted, tenant-isolated Cloud Run `streamable-http` with Terraform, versioned GCS Managed Folders, `Dockerfile`, `cloudbuild.yaml`, and Cloud Shell [`tutorial.md`](deploy/cloudrun-mcp/tutorial.md)).
@@ -269,12 +309,23 @@ See [`deploy/cloudrun-mcp/README.md`](deploy/cloudrun-mcp/README.md) and [`deplo
 
 ## Release History
 
-### **v1.4.3** (`Latest`)
-- **Reproducible Two-Layer Knowledge Graph Benchmark Harness (`scripts/vault_eval.py`, `benchmarks/starter_vault_eval.json`, `docs/benchmarks.md`, `make eval`)**: Adds a zero-dependency Layer A offline benchmark (`36` retrieval cases across single-hop, multi-hop, superseded/deprecated traps, contradiction discovery, and out-of-scope negatives + `16` duplicate-detection cases + deterministic `100`/`500`-node synthetic OKF v0.3 scale stress) with CI regression exit gates (`--fail-below-*`) and fail-closed personal-vault air-gap checks, plus an opt-in Layer B live `gemini-3.8-flash` end-to-end QA ablation (`--llm-eval`) demonstrating `82.8%` Fact Recall vs. `54.3%` raw-only and `0.0%` closed-book, `100.0%` valid citations (`0.0%` hallucinated paths), and `100.0%` out-of-scope abstention.
-- **Opt-In 1-Hop Typed Epistemic Graph Expansion (`scripts/vault_query.py`, `scripts/mcp_stdio.py`, `deploy/cloudrun-mcp/mcp_server.py`)**: Adds backward-compatible `--expand-hops 1` (default `0`) to `vault-query` and `kc_query_vault` across local `stdio` and Cloud Run MCP, traversing `SUPERSEDES`, `CONTRADICTS`, `CORROBORATES`, `EXTENDS`, and `COMPLEMENTS` edges to promote active replacements over `deprecated` traps (`93.3%` -> `100.0%` Deprecation Win Rate), lift starter-vault Recall@1 (`90.3%` -> `96.8%`) and MRR (`0.944` -> `0.984`), and attach structured `epistemic_alerts`.
+### **v1.4.5** (`Latest`)
+- **Universal Multi-Agent Packaging & Cross-Agent Installer (`gemini-extension.json`, `scripts/install_plugin.py`, `skills/*/SKILL.md`)**: Fixes `kc-install-plugin` to target `~/.gemini/config/plugins/knowledge-compiler` (replacing the stale `~/.agent/plugins` path), ships native `gemini-extension.json` alongside root `plugin.json` and open `skills/` (`agentskills.io`), adds cross-agent script-resolution guidance to exported `SKILL.md` workflows, and upgrades `kc-install-plugin` (`--agents auto|all|none|<list>`) to auto-detect and symlink portable skills across Antigravity, Gemini CLI, Claude Code (`~/.claude/skills/`), Cursor, GitHub Copilot, OpenAI Codex, OpenCode (`~/.agents/skills/`), Hermes Agent (`~/.hermes/skills/`), and OpenClaw (`~/.openclaw/skills/`) with Windows NTFS junction / copy fallback and live/dangling symlink & junction non-clobber protection.
+- **Installed-Plugin `vault-hooks` Resolution (`scripts/vault_hooks.py`)**: Updates `resolve_plugin_dir()` to prefer an installed non-symlink `~/.gemini/config/plugins/knowledge-compiler` directory (containing `hooks.json` or `plugin.json`) before falling back to the repository checkout, so running `vault-hooks enable` from a Git clone activates hooks in the live plugin without dirtying tracked repo files.
+- **Multi-Agent Quick Start & GitHub Pages Polish (`README.md`, `docs/index.html`)**: Keeps 1-command Antigravity install (`agy plugin install`) prominent as Option 1 / Tab 1, adds native install commands and per-agent 1-click Copy rows on GitHub Pages covering Gemini CLI, Cursor, Copilot, Codex, OpenCode, Claude Code, Hermes Agent, and OpenClaw, and uses PEP 508 URL syntax for optional CLI installs.
 
 <details>
-<summary><strong>Previous Releases (v1.4.2 &ndash; v1.0.0)</strong></summary>
+<summary><strong>Previous Releases (v1.4.4 &ndash; v1.0.0)</strong></summary>
+
+### **v1.4.4**
+- **OKF v0.3 §9 Newest-First `log.md` Conformance (`scripts/okf.py`, `scripts/sync_patterns.py`, `scripts/vault_correct.py`, `scripts/vault_lint.py`, `deploy/cloudrun-mcp/mcp_server.py`)**: Fixes `#24` by introducing a shared canonical `okf.prepend_log_entry()` helper (reusing same-day `## YYYY-MM-DD` headings with trailing-whitespace and blank-line tolerance, skipping CommonMark variable-length code fences, and preserving UTF-8 BOM, CRLF, and optional legacy frontmatter) and routing `vault-sync-patterns share`/`pull`, `vault-correct --apply`, `vault-lint --apply-manifest`, and the Cloud Run MCP server through it so multi-day operations always pass `vault-lint --strict` (while preserving legacy `OKF v0.2` behavior on v0.2 vaults).
+- **OKF v0.3 Verification Invalidation & `%20` Stale-Synthesis Detection (`scripts/okf.py`, `scripts/vault_correct.py`, `scripts/vault_lint.py`, `skills/vault-correct/SKILL.md`)**: Adds `okf.bump_generated_at_in_yaml()` (supporting block, inline flow, missing, and null `generated:` mappings) so `vault-correct --apply` bumps `generated.at` in place to UTC RFC 3339 (with a same-second collision guard against `verified[].at`) without appending bare `updated:`, ensuring edited `human-reviewed` notes surface in `stale_verification_notes`; updates `vault_lint._detect_stale_syntheses()` to decode RFC 3986 `%20`-encoded relative Markdown links and fall back to `generated.at`.
+- **Skill Prompts, Protocol Docs & Guard Tests Aligned to OKF v0.3 `log.md` (`skills/**/SKILL.md`, `skills/ingest/references/compiler_protocol.md`, `tests/test_skill_log_format.py`)**: Updates all agent-facing skill instructions and protocol docs to prepend `- **<op>** | ...` bullets under today's newest-first `## YYYY-MM-DD` heading (qualifying legacy `## [YYYY-MM-DD]` strictly as v0.2 fallback) and adds `tests/test_skill_log_format.py` to prevent future drift (`#27`).
+- **Regression Tests & CI Maintenance (`tests/`, `.github/workflows/ci.yml`)**: Adds multi-day `share`/`pull`, `vault-correct`, `vault-lint`, skill log format, and Cloud Run MCP delegation tests (verified both with PyYAML and pure-stdlib fallback) and bumps `astral-sh/setup-uv` to `v10.4.2` (`#23`).
+
+### **v1.4.3**
+- **Reproducible Two-Layer Knowledge Graph Benchmark Harness (`scripts/vault_eval.py`, `benchmarks/starter_vault_eval.json`, `docs/benchmarks.md`, `make eval`)**: Adds a zero-dependency Layer A offline benchmark (`36` retrieval cases across single-hop, multi-hop, superseded/deprecated traps, contradiction discovery, and out-of-scope negatives + `16` duplicate-detection cases + deterministic `100`/`500`-node synthetic OKF v0.3 scale stress) with CI regression exit gates (`--fail-below-*`) and fail-closed personal-vault air-gap checks, plus an opt-in Layer B live `gemini-3.8-flash` end-to-end QA ablation (`--llm-eval`) demonstrating `82.8%` Fact Recall vs. `54.3%` raw-only and `0.0%` closed-book, `100.0%` valid citations (`0.0%` hallucinated paths), and `100.0%` out-of-scope abstention.
+- **Opt-In 1-Hop Typed Epistemic Graph Expansion (`scripts/vault_query.py`, `scripts/mcp_stdio.py`, `deploy/cloudrun-mcp/mcp_server.py`)**: Adds backward-compatible `--expand-hops 1` (default `0`) to `vault-query` and `kc_query_vault` across local `stdio` and Cloud Run MCP, traversing `SUPERSEDES`, `CONTRADICTS`, `CORROBORATES`, `EXTENDS`, and `COMPLEMENTS` edges to promote active replacements over `deprecated` traps (`93.3%` -> `100.0%` Deprecation Win Rate), lift starter-vault Recall@1 (`90.3%` -> `96.8%`) and MRR (`0.944` -> `0.984`), and attach structured `epistemic_alerts`.
 
 ### **v1.4.2**
 - **Two-Way Interactive MCP Apps Bridge & Host Light/Dark Theming (`scripts/vault_graph.py`, `deploy/cloudrun-mcp/mcp_server.py`)**: Upgrades `ui://knowledge-compiler/graph-explorer` to a two-way SEP-1865 MCP App (`ui/initialize`, `ui/notifications/size-changed`, `ui/notifications/host-context-changed`, `ui/notifications/tool-result`) with adaptive light/dark theme tokens (`:root[data-theme="light"]`, theme-aware WebGL/Canvas2D clear colors and HUD pills, plus manual toggle), lazy on-demand note reading via host `tools/call -> kc_read_note` inside `connectDomains: []` CSP, domain-neutral `"Ask in Chat"` (`ui/message`), and complete MCP tool `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) with `_meta.ui.visibility = ["model", "app"]`.

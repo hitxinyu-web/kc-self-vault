@@ -6,6 +6,8 @@ description: >-
 
 # 📥 Knowledge Compiler Ingestion & Compilation Skill (`/ingest`)
 
+> **Cross-Agent CLI Resolution:** If the installed console commands (`vault-init`, `vault-extract`, `vault-lint`, `vault-correct`, `vault-query`, `vault-graph`, `vault-sync-patterns`, `vault-sanitize-check`, `vault-analyze-trace`, `vault-wikiskill-eval`, `vault-hooks`) are on `$PATH`, prefer invoking them directly (for example `vault-lint ...` instead of `python3 <plugin_dir>/scripts/vault_lint.py ...`). Otherwise, resolve `<plugin_dir>` to your installed plugin/extension root (such as `~/.gemini/config/plugins/knowledge-compiler`, `~/.gemini/extensions/knowledge-compiler`, or your cloned repository root).
+
 This skill automates the end-to-end ingestion, multimodal extraction, distillation, cross-pollination, indexing, and health-checking of unstructured and structured sources into a **Knowledge Compiler** vault following the **Open Knowledge Format (OKF v0.2)**.
 
 ---
@@ -89,8 +91,12 @@ Consume the structured blueprint from Pass 1 to execute the changes:
    - **CLI Terminal Visual Invariant**: In Antigravity CLI terminal output, always provide a clean ASCII/Unicode text box diagram for immediate terminal readability alongside references to the Mermaid diagrams.
 3. **Master Index & Audit Log**:
    - Add new notes with concise one-line summaries into `index.md`.
-   - Prepend a chronological audit log entry to `log.md` in the format:
-     `## [YYYY-MM-DD] ingest | <Source Title>`
+   - Prepend a newest-first audit log entry to `log.md` under today's `## YYYY-MM-DD` heading (reusing today's heading if it already exists at the top, with no YAML frontmatter per OKF v0.3 §9):
+     ```markdown
+     ## YYYY-MM-DD
+
+     - **ingest** | <Source Title>: <Brief summary of compiled notes and links>
+     ```
 
 ### 4. Integrity Validation
 Run the vault linter to guarantee 100% OKF compliance and zero broken links:
