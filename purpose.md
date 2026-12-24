@@ -2,7 +2,7 @@
 title: "Vault 战略锚点与目的论 (kc-self-vault)"
 type: meta
 created: "2026-12-08"
-updated: "2026-12-14"
+updated: "2026-12-24"
 tags:
   - meta/teleology
   - strategy/architecture
@@ -17,14 +17,14 @@ status: stable
 
 ## 📦 资产卷定位与净室边界
 
-- **定位**：**Google Knowledge Compiler (v1.4.3) × Open Knowledge Format (OKF v0.3) 自举参考知识卷（Self-Hosting Vault）**——用 Knowledge Compiler 编译它自身的规范、架构、技能、CLI 契约与能力边界。
+- **定位**：**Google Knowledge Compiler (v1.4.6) × Open Knowledge Format (OKF v0.3) 自举参考知识卷（Self-Hosting Vault）**——用 Knowledge Compiler 编译它自身的规范、架构、技能、CLI 契约与能力边界。
 - **人机双消费面设计**：底层单一权威 `wiki/` 图谱同时服务于 **AI Agent**（经 `index.md`、`purpose.md`、纯内存 BM25 `vault-query` 与 `x-kc-*` 边）和 **人类学习者**（经 `README.md` L1→L2→L3 路线图、`depth/*` × `diataxis/*` 双标签与 3D WebGL 图谱）。
 - **可见性与净室红线**：100% 公开净室开源知识（`Apache-2.0`），零私有组织信息、零企业域名、零本机绝对路径、零密钥凭证。
 
 ## 🏢 活跃项目与推进方向（Active Projects）
 | 项目 / 方向 | 负责人 | 战略焦点 | 目标架构 |
 | :--- | :--- | :--- | :--- |
-| **KC 自举百科（Bootstrapping）** | 开源维护者 | 将 KC v1.4.3 + OKF v0.3 编译为可验证的人机双友好 OKF v0.3 知识包 | OKF v0.3 · RFC 3986 相对 `.md` 链接 · 5 类 `x-kc-*` 边 |
+| **KC 自举百科（Bootstrapping）** | 开源维护者 | 将 KC v1.4.6 + OKF v0.3 编译为可验证的人机双友好 OKF v0.3 知识包 | OKF v0.3 · RFC 3986 相对 `.md` 链接 · 5 类 `x-kc-*` 边 |
 | **联邦参考模式中心** | 社区 / 下游卷 | 为下游私有业务卷提供零泄露的 `--patterns-path` 联邦检索参考仓 | `$OKF_PATTERNS_PATH` · Fail-Closed DLP · GitHub Pages 3D 图谱 |
 
 ## 🏛 核心架构支柱（Core Architectural Pillars）

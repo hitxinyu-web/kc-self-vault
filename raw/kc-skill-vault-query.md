@@ -6,6 +6,8 @@ description: >-
 
 # 🔍 Vault Query & Compounding Synthesis Skill (`/vault-query`)
 
+> **Cross-Agent CLI Resolution:** If the installed console commands (`vault-init`, `vault-extract`, `vault-lint`, `vault-correct`, `vault-query`, `vault-graph`, `vault-sync-patterns`, `vault-sanitize-check`, `vault-analyze-trace`, `vault-wikiskill-eval`, `vault-hooks`) are on `$PATH`, prefer invoking them directly (for example `vault-lint ...` instead of `python3 <plugin_dir>/scripts/vault_lint.py ...`). Otherwise, resolve `<plugin_dir>` to your installed plugin/extension root (such as `~/.gemini/config/plugins/knowledge-compiler`, `~/.gemini/extensions/knowledge-compiler`, or your cloned repository root).
+
 This skill enables agents across any working directory to systematically explore, traverse, and synthesize accumulated intelligence from the central **Knowledge Compiler** Obsidian Vault (`$OBSIDIAN_VAULT_PATH`, defaults to `~/ObsidianVault`) and compound novel insights back into the persistent wiki following the **Open Knowledge Format (OKF v0.2)**.
 
 ---
@@ -109,8 +111,12 @@ If the query produces non-trivial cross-cutting analysis, customer comparisons, 
    ```
    Omit `verified:` on agent-authored notes until explicit human review (`vault-lint --approve-human <note>`).
 3. Add the new synthesis note into `${OBSIDIAN_VAULT_PATH:-~/ObsidianVault}/index.md` under `## 📑 Synthesis & Research Analyses`.
-4. Append an entry to `${OBSIDIAN_VAULT_PATH:-~/ObsidianVault}/log.md`:
-   `## [YYYY-MM-DD] query | <Topic Name>`
+4. Prepend a newest-first entry to `${OBSIDIAN_VAULT_PATH:-~/ObsidianVault}/log.md` under today's `## YYYY-MM-DD` heading (reusing today's heading if already at the top, with no YAML frontmatter per OKF v0.3 §9):
+   ```markdown
+   ## YYYY-MM-DD
+
+   - **query** | <Topic Name>: <Brief summary of compiled synthesis note>
+   ```
 
 ---
 

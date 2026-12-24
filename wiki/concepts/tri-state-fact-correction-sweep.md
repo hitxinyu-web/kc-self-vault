@@ -3,7 +3,7 @@ title: "Tri-State Fact Correction Sweep (vault-correct)"
 type: concept
 description: "Knowledge Compiler 写入正确性定律：Plan-by-Default、强制 --stale、AUTHORITATIVE/RESTATEMENT/HISTORICAL 三态分类、语法遮罩与 SHA-256 原子 CAS。"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-24"
 tags:
   - tool/knowledge-compiler
   - depth/l2-operations
@@ -14,7 +14,7 @@ sources:
     resource: "/raw/kc-skill-vault-correct.md"
   - id: kc-stability
     resource: "/raw/kc-STABILITY.md"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-08T12:53:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-24T04:00:00Z" }
 x-kc-complements:
   - "/wiki/concepts/monotonic-trust-and-lifecycle.md"
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
@@ -35,14 +35,14 @@ x-kc-complements:
 
 | 分类 | 覆盖文件范围 | 处置动作 |
 | :--- | :--- | :--- |
-| **`AUTHORITATIVE`** | 指定的唯一权威概念/实体页（`--target`） | 原地更新正文并刷新 `updated:`（随后需人工 `--approve-human` 重新背书） |
+| **`AUTHORITATIVE`** | 指定的唯一权威概念/实体页（`--target`） | 原地更新正文；OKF v0.3 笔记原地递增 **`generated.at`（UTC RFC 3339）** 而不添加裸 `updated:`，自动使 `verified[].at < generated.at` 触发 `stale_verification_notes`（无 `generated:` 的 legacy v0.2 笔记仍递增 `updated:`） |
 | **`RESTATEMENT`** | 其他活跃 `wiki/` 页面中命中 `--stale` 的复述 | **重构为指向权威页的链接**，不重复粘贴新事实 |
-| **`HISTORICAL` & 禁区** | `raw/`、`archive/`、`meetings/`、`1-1/`、`journal/`、`incidents/`、`wiki/sources/`、含 `YYYY-MM-DD` 日期文件、`deprecated/superseded` 笔记、`log.md` 旧条目；以及 `GEMINI.md`、`AGENTS.md`、`purpose.md`、任意 `SKILL.md`、`index.md`、`wiki/skill-impact.md`、点目录与软链接 | **逐字节锁定（0 字节改动）**；`log.md` 仅在 `--apply` 后顶部追加新一条审计记录 |
+| **`HISTORICAL` & 禁区** | `raw/`、`archive/`、`meetings/`、`1-1/`、`journal/`、`incidents/`、`wiki/sources/`、含 `YYYY-MM-DD` 日期文件、`deprecated/superseded` 笔记、`log.md` 旧条目；以及 `GEMINI.md`、`AGENTS.md`、`purpose.md`、任意 `SKILL.md`、`index.md`、`wiki/skill-impact.md`、点目录与软链接 | **逐字节锁定（0 字节改动）**；`log.md` 仅在 `--apply` 后顶部按 OKF v0.3 §9 newest-first 插入 `## YYYY-MM-DD`（v0.2 兼容 `## [YYYY-MM-DD]`）审计条目 |
 
 ## 实操约束与反例
-- **标准两步命令**：
+- **标准两步命令（确认门禁）**：
   1. 预览：`vault-correct "<新事实>" --stale "<旧表述>" --target "<权威页>"`（`dry_run: true`）
-  2. 落盘：确认统一 Diff 无误后追加 `--apply`（遇并发冲突返回退出码 `2`）。
+  2. 落盘：**即使作为 `/ingest` 或 `/distill-session` 后的联动跟进（PR `#33`），也必须先向用户展示统一 Diff 并获得显式确认**，再追加 `--apply`（遇并发冲突返回退出码 `2`，严禁静默自动落盘）。
 - **反例**：切勿直接手改 `raw/` 原文件，也切勿在 `RESTATEMENT` 页面手动粘贴一份新数字。
 
 [^skill-correct]: `raw/kc-skill-vault-correct.md`.
