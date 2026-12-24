@@ -23,7 +23,7 @@ sources:
 generated: { by: "knowledge-compiler/antigravity", at: "2026-12-24T04:00:00Z" }
 verified:
   - by: "human:author"
-    at: "2026-12-14T02:44:10Z"
+    at: "2026-12-24T04:11:09Z"
 ---
 
 # 📥 Knowledge Compiler README, STABILITY & pyproject Digest

@@ -21,7 +21,7 @@ x-kc-complements:
   - "/wiki/concepts/stateless-bm25-and-federated-sharing.md"
 verified:
   - by: "human:author"
-    at: "2026-12-14T02:44:11Z"
+    at: "2026-12-24T04:11:08Z"
 ---
 
 # 🛠️ Pattern: CLI Permission Boundaries, Trigger Modes & Core Parameters

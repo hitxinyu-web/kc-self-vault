@@ -24,7 +24,7 @@ x-kc-complements:
   - "/wiki/patterns/cli-permission-boundaries-and-params.md"
 verified:
   - by: "human:author"
-    at: "2026-12-14T02:44:11Z"
+    at: "2026-12-24T04:11:08Z"
 ---
 
 # 🛠️ Pattern: KC Toolchain Dependencies, Limitations & Upstream Drift

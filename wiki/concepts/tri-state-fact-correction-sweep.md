@@ -18,6 +18,9 @@ generated: { by: "knowledge-compiler/antigravity", at: "2026-12-24T04:00:00Z" }
 x-kc-complements:
   - "/wiki/concepts/monotonic-trust-and-lifecycle.md"
   - "/wiki/concepts/four-layer-okf-vault-architecture.md"
+verified:
+  - by: "human:author"
+    at: "2026-12-24T04:11:08Z"
 ---
 
 # 💡 Tri-State Fact Correction Sweep (`vault-correct`)
