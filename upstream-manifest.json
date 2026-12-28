@@ -1,12 +1,12 @@
 {
   "manifest_version": "1.1",
-  "synced_at": "2026-12-24T03:52:23Z",
+  "synced_at": "2026-12-28T09:24:30Z",
   "upstreams": {
     "kc": {
       "repo": "https://github.com/GoogleCloudPlatform/knowledge-compiler.git",
       "track_mode": "tag_and_whitelist_sha256",
-      "release_tag": "v1.4.6",
-      "commit_sha": "8000ff2f84c6643ca008022f79aca992635eb86c"
+      "release_tag": "v1.4.7",
+      "commit_sha": "006bede39e730b0905b1df43d8f0024e4bea7077"
     },
     "okf": {
       "repo": "https://github.com/open-knowledge-format/open-knowledge-format.git",
@@ -36,19 +36,19 @@
       "upstream": "kc",
       "upstream_path": "README.md",
       "local_path": "raw/kc-README.md",
-      "sha256": "282c8920724bc7a00e3bca3d875f7f810f3efcb752327dcb6108b8c715256ab6"
+      "sha256": "db2c1918d693f3b02afaa59ae5ac60ab408fd91f6c586063f3d3f639ce63ae73"
     },
     {
       "upstream": "kc",
       "upstream_path": "STABILITY.md",
       "local_path": "raw/kc-STABILITY.md",
-      "sha256": "d87f41ce533decbac16f2812d27ca3901ae2851df69752eed3f557cb6a1e10fa"
+      "sha256": "8e011e1099da2cf98dee99d8fb75ba69f9e4fb552e9da74849abe246c53a7ac1"
     },
     {
       "upstream": "kc",
       "upstream_path": "pyproject.toml",
       "local_path": "raw/kc-pyproject.toml",
-      "sha256": "3b033a79939a9888d795b268239a2ab52ca45bb355c8600195cd764bf8f8f63a"
+      "sha256": "0ef59741124bf924e96b10bdb541542d2ba7a03e3b210a60981e3597f508ce63"
     },
     {
       "upstream": "kc",
@@ -66,7 +66,7 @@
       "upstream": "kc",
       "upstream_path": "docs/benchmarks.md",
       "local_path": "raw/kc-benchmarks.md",
-      "sha256": "866cba0826a90c7a15d84ddc3c3596268e15f4f9f56b91f4f9d39d496d672a0c"
+      "sha256": "829ed061b4b068cebff274f69aa1af1cacd6178b51acc4d79ebd287772662b0b"
     },
     {
       "upstream": "kc",
